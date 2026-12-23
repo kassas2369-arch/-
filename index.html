@@ -3,7 +3,7 @@
 <html dir="rtl" lang="ar"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>تطبيق أبطال الثالثة أساسي - ملف التلميذة ميرا الامورا</title>
+<title>تطبيق أبطال الثالثة أساسي - ملف التلميذة ميرا الأمورا</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -164,6 +164,23 @@
   </style>
 </head>
 <body class="p-2 sm:p-5 flex flex-col items-center justify-start min-h-screen">
+<!-- مقدمة الفيديو عند فتح التطبيق -->
+<div id="app-intro-overlay" class="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center overflow-hidden">
+  <video id="app-intro-video" class="absolute inset-0 w-full h-full max-w-xl mx-auto object-contain" playsinline webkit-playsinline preload="auto" muted autoplay loop="false" style="background:#000"></video>
+  <!-- بديل ذهبي إن لم يُحمَّل الفيديو -->
+  <div id="app-intro-fallback" class="relative z-10 text-center px-6 hidden">
+    <div class="text-4xl mb-3 animate-pulse">✨</div>
+    <div class="text-3xl sm:text-4xl font-black text-amber-300 drop-shadow-[0_0_20px_rgba(251,191,36,0.8)]" style="font-family:Georgia,serif">MiRa</div>
+    <div class="text-lg sm:text-xl font-bold text-amber-100/90 mt-2">Third year primary</div>
+    <div class="text-sm font-black text-white/80 mt-4">مِيرَا الأَمُورَا · الثَّالِثَةُ أَسَاسِي</div>
+  </div>
+  <div class="absolute bottom-8 left-0 right-0 flex flex-col items-center gap-3 px-4 z-20">
+    <button type="button" id="app-intro-skip" onclick="window.closeAppIntro&&window.closeAppIntro()" class="bg-white/90 hover:bg-white text-amber-950 font-black text-sm px-6 py-3 rounded-2xl shadow-lg cursor-pointer border-2 border-amber-300">
+      تَخَطِّي المُقَدِّمَةِ ⏭️
+    </button>
+    <p id="app-intro-status" class="text-white/60 text-[11px] font-bold">جَارِي تَحْمِيلُ المُقَدِّمَةِ…</p>
+  </div>
+</div>
 <!-- رأس الصفحة والتحكم العلوي -->
 <header class="w-full max-w-xl mb-3 flex flex-col gap-2 px-2">
 <div class="flex items-center justify-between gap-2">
@@ -211,7 +228,7 @@
 <span class="text-[10px] bg-black/25 px-2 py-0.5 rounded-full font-extrabold text-amber-100" id="header-grade-badge">السَّنَةُ الثَّالِثَةُ أَسَاسِي</span>
 <span class="text-[10px] bg-red-700/80 px-2 py-0.5 rounded-full font-extrabold text-white">أَرِيَانَة 🇹🇳</span>
 </div>
-<h2 class="text-lg font-black mt-1 text-white drop-shadow-sm" id="header-student-name">البَطَلَةُ مِيرَا الاَمُورَا 🌟</h2>
+<h2 class="text-lg font-black mt-1 text-white drop-shadow-sm" id="header-student-name">البَطَلَةُ مِيرَا الأَمُورَا 🌟</h2>
 <p class="text-[11px] text-pink-100 font-bold" id="header-school-name">المَدْرَسَةُ الابْتِدَائِيَّةُ مِلْيَار - أَرِيَانَة</p>
 </div>
 </div>
@@ -248,7 +265,7 @@
 <span class="text-[10px] bg-red-600 px-2 py-0.5 rounded-full font-bold">أَرِيَانَة - تُونِس 🇹🇳</span>
 </div>
 <h3 class="text-base sm:text-lg font-black mt-1">مِلَفُّ التِّلْمِيذَةِ المَدْرَسِيُّ وَالصِّحِّيُّ</h3>
-<p class="text-xs text-pink-100 font-bold">بِطَاقَةُ التِّلْمِيذَةِ مِيرَا الاَمُورَا • مَدْرَسَةُ مِلْيَار - أَرِيَانَة</p>
+<p class="text-xs text-pink-100 font-bold">بِطَاقَةُ التِّلْمِيذَةِ مِيرَا الأَمُورَا • مَدْرَسَةُ مِلْيَار - أَرِيَانَة</p>
 </div>
 <span class="text-4xl">🌸</span>
 </div>
@@ -294,7 +311,7 @@
 <div class="flex flex-col sm:flex-row items-center gap-4 bg-gradient-to-br from-pink-50/70 via-rose-50/50 to-amber-50/60 p-3 rounded-2xl border border-pink-200">
 <div class="relative flex flex-col items-center">
 <div class="w-24 h-24 rounded-2xl bg-white border-3 border-pink-400 overflow-hidden flex items-center justify-center shadow-md relative group" id="student-avatar-frame">
-<img alt="صورة التلميذة ميرا الامورا" class="w-full h-full object-cover" id="student-avatar-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrm-u9f7V1NIlfZQUTXgbLdviaXst12XpXgEeS1_kdX-8HdMGNyizlYkTAA7OedpC4ftN0JTdAPR-q7cUlIgqsmTsNXP5l6t7gIOoR8hUX3_bC4tsv5EOdES2to5sl4I8WI6qk7ReETSijRZxOke3xGoWMZ0bWK0fHfRMEzbrdALv-2cK6ADv78Hz5jwwqNrchIBBsWYAJKieFYBDsY8GjEZ2DxupprvOXlfws8B3UavYXFoh9T79r6Q"/>
+<img alt="صورة التلميذة ميرا الأمورا" class="w-full h-full object-cover" id="student-avatar-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrm-u9f7V1NIlfZQUTXgbLdviaXst12XpXgEeS1_kdX-8HdMGNyizlYkTAA7OedpC4ftN0JTdAPR-q7cUlIgqsmTsNXP5l6t7gIOoR8hUX3_bC4tsv5EOdES2to5sl4I8WI6qk7ReETSijRZxOke3xGoWMZ0bWK0fHfRMEzbrdALv-2cK6ADv78Hz5jwwqNrchIBBsWYAJKieFYBDsY8GjEZ2DxupprvOXlfws8B3UavYXFoh9T79r6Q"/>
 <div class="text-5xl hidden" id="student-avatar-emoji">🌸</div>
 </div>
 <label class="mt-2 bg-pink-600 hover:bg-pink-700 text-white text-[11px] font-black px-2.5 py-1 rounded-xl shadow cursor-pointer transition flex items-center gap-1 active:scale-95" for="avatar-file-input">
@@ -306,7 +323,7 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
 <div class="bg-white p-2.5 rounded-xl border border-pink-200 shadow-xs">
 <span class="block text-[10px] text-slate-500 font-bold mb-0.5">الاسْمُ وَاللَّقَبُ:</span>
-<span class="font-black text-sm text-pink-950 block" id="card-name-display">مِيرَا الاَمُورَا</span>
+<span class="font-black text-sm text-pink-950 block" id="card-name-display">مِيرَا الأَمُورَا</span>
 </div>
 <div class="bg-white p-2.5 rounded-xl border border-pink-200 shadow-xs">
 <span class="block text-[10px] text-slate-500 font-bold mb-0.5">المَدْرَسَةُ الابْتِدَائِيَّةُ:</span>
@@ -421,7 +438,7 @@
 <!-- قائمة الأعداد والتقييمات التونسية المسجلة -->
 <div class="space-y-2">
 <div class="flex items-center justify-between text-xs font-black text-amber-950">
-<span>📜 الأَعْدَادُ المُسَجَّلَةُ لِمِيرَا الاَمُورَا:</span>
+<span>📜 الأَعْدَادُ المُسَجَّلَةُ لِمِيرَا الأَمُورَا:</span>
 <span class="text-[10px] text-slate-500 font-bold">تُحْفَظُ فِي LocalStorage لَا تَضِيعُ أَبَدًا 💾</span>
 </div>
 <div class="space-y-2" id="grades-list-container">
@@ -498,7 +515,7 @@
 </span>
 <div class="space-y-1 text-[11px] font-bold text-sky-900">
 <div class="flex items-center justify-between">
-<span id="card-guardian-title">وَلِيُّ الأَمْرِ: السَّيِّد الاَمُورَا</span>
+<span id="card-guardian-title">وَلِيُّ الأَمْرِ: السَّيِّد الأَمُورَا</span>
 <a class="bg-sky-600 hover:bg-sky-700 text-white font-mono text-[10px] font-black px-2 py-0.5 rounded-lg flex items-center gap-1" href="tel:21698223344" id="card-phone-btn">
 <span>📞</span><span id="card-phone-display">98 223 344</span>
 </a>
@@ -797,7 +814,7 @@
 <!-- منطقة التمرين الديناميكية -->
 <div class="bg-white p-3.5 rounded-2xl border-2 border-blue-200 space-y-3" id="math-exercise-box">
 <div class="flex items-center justify-between">
-<span class="text-xs font-black text-blue-900" id="math-mode-label">✖️ جَدَاوِلُ الضَّرْبِ (2 إِلَى 9)</span>
+<span class="text-xs font-black text-blue-900" id="math-mode-label">✖️ جَدَاوِلُ الضَّرْبِ (1 ← 3 فَقَطْ أَوَّلًا)</span>
 <button class="text-[10px] bg-blue-100 hover:bg-blue-200 text-blue-900 font-black px-2 py-1 rounded-lg cursor-pointer" onclick="nextMathExercise()">تَمْرِينٌ جَدِيدٌ 🔄</button>
 </div>
 <div class="text-center space-y-2">
@@ -813,12 +830,365 @@
 <span id="math-hint-text" class="text-amber-700"></span>
 </div>
 </div>
+<!-- تمرين 5: جدول المئات والعشرات والآحاد -->
+<div class="bg-white border-2 border-sky-300 rounded-2xl p-3 space-y-3 shadow-sm" id="ex5-place-value">
+  <div class="flex items-center justify-between gap-2 flex-wrap">
+    <h4 class="text-sm font-black text-sky-950">📋 تَمْرِينٌ 5: أَعْمِرُ الجَدْوَلَ</h4>
+    <span class="text-[9px] font-black bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full">رَقْمٌ / عَدَدٌ</span>
+  </div>
+  <p class="text-[11px] font-bold text-slate-600">أَكْمِلْ: رَقْمَ المِئَاتِ وَالعَشَرَاتِ وَالآحَادِ، ثُمَّ عَدَدَ المِئَاتِ وَالعَشَرَاتِ وَالآحَادِ.</p>
+  <div class="overflow-x-auto">
+    <table class="w-full text-[10px] sm:text-xs font-black border-collapse min-w-[320px]">
+      <thead>
+        <tr class="bg-sky-600 text-white">
+          <th class="p-1.5 border border-sky-400">العَدَدُ</th>
+          <th class="p-1.5 border border-sky-400">رَقْمُ المِئَاتِ</th>
+          <th class="p-1.5 border border-sky-400">رَقْمُ العَشَرَاتِ</th>
+          <th class="p-1.5 border border-sky-400">رَقْمُ الآحَادِ</th>
+          <th class="p-1.5 border border-sky-400">عَدَدُ المِئَاتِ</th>
+          <th class="p-1.5 border border-sky-400">عَدَدُ العَشَرَاتِ</th>
+          <th class="p-1.5 border border-sky-400">عَدَدُ الآحَادِ</th>
+        </tr>
+      </thead>
+      <tbody id="ex5-table-body">
+        <!-- تُملأ من JS -->
+      </tbody>
+    </table>
+  </div>
+  <button type="button" class="ui-btn ui-btn-blue w-full py-2 text-xs cursor-pointer" onclick="checkEx5Table()">✅ تَحَقَّقْ مِنَ الجَدْوَلِ</button>
+  <div id="ex5-feedback" class="hidden text-xs font-black p-2 rounded-xl"></div>
+  <!-- أسئلة ذكية بعد الجدول -->
+  <div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5 space-y-2" id="ex5-smart-box">
+    <div class="text-[11px] font-black text-sky-900">🧠 أَسْئِلَةٌ ذَكِيَّةٌ</div>
+    <div id="ex5-smart-q" class="text-xs font-bold text-slate-800">—</div>
+    <input id="ex5-smart-input" type="number" class="w-full p-2 rounded-xl border-2 border-sky-200 text-center font-black text-sm" placeholder="؟" onkeydown="if(event.key==='Enter')checkEx5Smart()"/>
+    <button type="button" class="w-full bg-sky-600 text-white font-black text-xs py-2 rounded-xl cursor-pointer" onclick="checkEx5Smart()">تَحَقَّقْ</button>
+    <div id="ex5-smart-fb" class="hidden text-[11px] font-black p-2 rounded-xl"></div>
+  </div>
+</div>
+
+<!-- وضعية 1: أشجار الفلاح -->
+<div class="bg-white border-2 border-emerald-300 rounded-2xl p-3 space-y-3 shadow-sm" id="sit1-trees">
+  <div class="flex items-center justify-between gap-2 flex-wrap">
+    <h4 class="text-sm font-black text-emerald-950">🌳 وَضْعِيَّةٌ 1: أَشْجَارُ الفَلَّاحِ</h4>
+    <span class="text-[9px] font-black bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">جَمْعٌ + مُقَارَنَةٌ</span>
+  </div>
+  <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-[11px] font-bold text-slate-800 leading-relaxed">
+    غَرَسَ فَلَّاحٌ فِي حَقْلِهِ أَشْجَارًا مُثْمِرَةً: عَدَدُ أَشْجَارِ <b>التُّفَّاحِ 180</b>،
+    وَعَدَدُ أَشْجَارِ <b>البُرْتُقَالِ يَزِيدُ عَنِ التُّفَّاحِ بِـ 45</b>،
+    وَأَشْجَارُ <b>الزَّيْتُونِ تُسَاوِي عَدَدَ التُّفَّاحِ وَالبُرْتُقَالِ مَعًا</b>.
+  </div>
+  <div class="space-y-2" id="sit1-questions">
+    <div class="border border-emerald-200 rounded-xl p-2 space-y-1.5">
+      <div class="text-xs font-black text-emerald-900">1) اِبْحَثْ عَنْ عَدَدِ أَشْجَارِ البُرْتُقَالِ.</div>
+      <div class="flex gap-2">
+        <input id="sit1-q1" type="number" class="flex-1 p-2 rounded-xl border-2 border-emerald-200 text-center font-black text-sm" placeholder="؟"/>
+        <button type="button" class="bg-emerald-600 text-white font-black text-[10px] px-3 rounded-xl cursor-pointer" onclick="checkSit1(1)">✓</button>
+      </div>
+      <div id="sit1-fb1" class="hidden text-[10px] font-black p-1.5 rounded-lg"></div>
+    </div>
+    <div class="border border-emerald-200 rounded-xl p-2 space-y-1.5">
+      <div class="text-xs font-black text-emerald-900">2) اِبْحَثْ عَنْ عَدَدِ أَشْجَارِ الزَّيْتُونِ.</div>
+      <div class="flex gap-2">
+        <input id="sit1-q2" type="number" class="flex-1 p-2 rounded-xl border-2 border-emerald-200 text-center font-black text-sm" placeholder="؟"/>
+        <button type="button" class="bg-emerald-600 text-white font-black text-[10px] px-3 rounded-xl cursor-pointer" onclick="checkSit1(2)">✓</button>
+      </div>
+      <div id="sit1-fb2" class="hidden text-[10px] font-black p-1.5 rounded-lg"></div>
+    </div>
+    <div class="border border-emerald-200 rounded-xl p-2 space-y-1.5">
+      <div class="text-xs font-black text-emerald-900">3) اِبْحَثْ عَنِ العَدَدِ الجُمْلِيِّ لِلأَشْجَارِ.</div>
+      <div class="flex gap-2">
+        <input id="sit1-q3" type="number" class="flex-1 p-2 rounded-xl border-2 border-emerald-200 text-center font-black text-sm" placeholder="؟"/>
+        <button type="button" class="bg-emerald-600 text-white font-black text-[10px] px-3 rounded-xl cursor-pointer" onclick="checkSit1(3)">✓</button>
+      </div>
+      <div id="sit1-fb3" class="hidden text-[10px] font-black p-1.5 rounded-lg"></div>
+    </div>
+  </div>
+  <!-- أسئلة ذكية للوضعية -->
+  <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 space-y-2">
+    <div class="text-[11px] font-black text-amber-900">🧠 أَسْئِلَةٌ ذَكِيَّةٌ عَلَى الوَضْعِيَّةِ</div>
+    <div id="sit1-smart-q" class="text-xs font-bold text-slate-800">—</div>
+    <input id="sit1-smart-input" type="number" class="w-full p-2 rounded-xl border-2 border-amber-200 text-center font-black text-sm" placeholder="؟" onkeydown="if(event.key==='Enter')checkSit1Smart()"/>
+    <div class="flex gap-2">
+      <button type="button" class="flex-1 bg-amber-500 text-white font-black text-xs py-2 rounded-xl cursor-pointer" onclick="checkSit1Smart()">تَحَقَّقْ</button>
+      <button type="button" class="bg-slate-200 text-slate-700 font-black text-xs px-3 py-2 rounded-xl cursor-pointer" onclick="nextSit1Smart()">سَؤَالٌ آخَرُ 🔄</button>
+    </div>
+    <div id="sit1-smart-fb" class="hidden text-[11px] font-black p-2 rounded-xl"></div>
+  </div>
+</div>
+
+<!-- تمرين 6: مقارنة وترتيب أعداد -->
+<div class="bg-white border-2 border-violet-300 rounded-2xl p-3 space-y-3 shadow-sm" id="ex6-compare">
+  <div class="flex items-center justify-between gap-2 flex-wrap">
+    <h4 class="text-sm font-black text-violet-950">🔢 تَمْرِينٌ 6: أُقَارِنُ وَأُرَتِّبُ</h4>
+    <span class="text-[9px] font-black bg-violet-100 text-violet-800 px-2 py-0.5 rounded-full">مُقَارَنَةٌ</span>
+  </div>
+  <p class="text-[11px] font-bold text-slate-600">ضَعْ &lt; أَوْ &gt; أَوْ = بَيْنَ العَدَدَيْنِ، ثُمَّ أَجِبْ عَنِ الأَسْئِلَةِ.</p>
+  <div class="space-y-2" id="ex6-pairs">
+    <!-- تُملأ من JS -->
+  </div>
+  <button type="button" class="ui-btn w-full py-2 text-xs cursor-pointer bg-violet-600 text-white font-black rounded-xl" onclick="checkEx6Compare()">✅ تَحَقَّقْ مِنَ المُقَارَنَاتِ</button>
+  <div id="ex6-feedback" class="hidden text-xs font-black p-2 rounded-xl"></div>
+  <div class="bg-violet-50 border border-violet-200 rounded-xl p-2.5 space-y-2">
+    <div class="text-[11px] font-black text-violet-900">🧠 أَسْئِلَةٌ ذَكِيَّةٌ</div>
+    <div id="ex6-smart-q" class="text-xs font-bold text-slate-800">—</div>
+    <input id="ex6-smart-input" type="number" class="w-full p-2 rounded-xl border-2 border-violet-200 text-center font-black text-sm" placeholder="؟" onkeydown="if(event.key==='Enter')checkEx6Smart()"/>
+    <div class="flex gap-2">
+      <button type="button" class="flex-1 bg-violet-600 text-white font-black text-xs py-2 rounded-xl cursor-pointer" onclick="checkEx6Smart()">تَحَقَّقْ</button>
+      <button type="button" class="bg-slate-200 text-slate-700 font-black text-xs px-3 py-2 rounded-xl cursor-pointer" onclick="nextEx6Smart()">سَؤَالٌ آخَرُ 🔄</button>
+    </div>
+    <div id="ex6-smart-fb" class="hidden text-[11px] font-black p-2 rounded-xl"></div>
+  </div>
+</div>
+
+<!-- وضعية 2: المكتبة المدرسية -->
+<div class="bg-white border-2 border-amber-300 rounded-2xl p-3 space-y-3 shadow-sm" id="sit2-library">
+  <div class="flex items-center justify-between gap-2 flex-wrap">
+    <h4 class="text-sm font-black text-amber-950">📚 وَضْعِيَّةٌ 2: مَكْتَبَةُ المَدْرَسَةِ</h4>
+    <span class="text-[9px] font-black bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">جَمْعٌ + طَرْحٌ</span>
+  </div>
+  <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-[11px] font-bold text-slate-800 leading-relaxed">
+    اِشْتَرَتْ مِيرَا مِنْ مَكْتَبَةِ المَدْرَسَةِ <b>قِصَّةً بِـ 2450 مِلِيمًا</b> وَ<b>كُرَّاسًا بِـ 1350 مِلِيمًا</b>،
+    وَدَفَعَتْ وَرَقَةً مِنْ <b>5000 مِلِيمٍ</b>.
+  </div>
+  <div class="space-y-2">
+    <div class="border border-amber-200 rounded-xl p-2 space-y-1.5">
+      <div class="text-xs font-black text-amber-900">1) مَا ثَمَنُ المُشْتَرَيَاتِ جَمِيعًا؟</div>
+      <div class="flex gap-2">
+        <input id="sit2-q1" type="number" class="flex-1 p-2 rounded-xl border-2 border-amber-200 text-center font-black text-sm" placeholder="مِلِيم"/>
+        <button type="button" class="bg-amber-600 text-white font-black text-[10px] px-3 rounded-xl cursor-pointer" onclick="checkSit2(1)">✓</button>
+      </div>
+      <div id="sit2-fb1" class="hidden text-[10px] font-black p-1.5 rounded-lg"></div>
+    </div>
+    <div class="border border-amber-200 rounded-xl p-2 space-y-1.5">
+      <div class="text-xs font-black text-amber-900">2) كَمْ أَرْجَعَ لَهَا المَكْتَبِيُّ؟</div>
+      <div class="flex gap-2">
+        <input id="sit2-q2" type="number" class="flex-1 p-2 rounded-xl border-2 border-amber-200 text-center font-black text-sm" placeholder="مِلِيم"/>
+        <button type="button" class="bg-amber-600 text-white font-black text-[10px] px-3 rounded-xl cursor-pointer" onclick="checkSit2(2)">✓</button>
+      </div>
+      <div id="sit2-fb2" class="hidden text-[10px] font-black p-1.5 rounded-lg"></div>
+    </div>
+    <div class="border border-amber-200 rounded-xl p-2 space-y-1.5">
+      <div class="text-xs font-black text-amber-900">3) كَمْ مِلِيمًا تَنْقُصُ لِتُصْبِحَ 1 دِينَارٍ (1000 مِلِيم)؟</div>
+      <div class="flex gap-2">
+        <input id="sit2-q3" type="number" class="flex-1 p-2 rounded-xl border-2 border-amber-200 text-center font-black text-sm" placeholder="؟"/>
+        <button type="button" class="bg-amber-600 text-white font-black text-[10px] px-3 rounded-xl cursor-pointer" onclick="checkSit2(3)">✓</button>
+      </div>
+      <div id="sit2-fb3" class="hidden text-[10px] font-black p-1.5 rounded-lg"></div>
+    </div>
+  </div>
+  <div class="bg-orange-50 border border-orange-200 rounded-xl p-2.5 space-y-2">
+    <div class="text-[11px] font-black text-orange-900">🧠 أَسْئِلَةٌ ذَكِيَّةٌ</div>
+    <div id="sit2-smart-q" class="text-xs font-bold text-slate-800">—</div>
+    <input id="sit2-smart-input" type="number" class="w-full p-2 rounded-xl border-2 border-orange-200 text-center font-black text-sm" placeholder="؟" onkeydown="if(event.key==='Enter')checkSit2Smart()"/>
+    <div class="flex gap-2">
+      <button type="button" class="flex-1 bg-orange-500 text-white font-black text-xs py-2 rounded-xl cursor-pointer" onclick="checkSit2Smart()">تَحَقَّقْ</button>
+      <button type="button" class="bg-slate-200 text-slate-700 font-black text-xs px-3 py-2 rounded-xl cursor-pointer" onclick="nextSit2Smart()">سَؤَالٌ آخَرُ 🔄</button>
+    </div>
+    <div id="sit2-smart-fb" class="hidden text-[11px] font-black p-2 rounded-xl"></div>
+  </div>
+</div>
+
+<!-- وضعية 3: حافلة المدرسة -->
+<div class="bg-white border-2 border-rose-300 rounded-2xl p-3 space-y-3 shadow-sm" id="sit3-bus">
+  <div class="flex items-center justify-between gap-2 flex-wrap">
+    <h4 class="text-sm font-black text-rose-950">🚌 وَضْعِيَّةٌ 3: حَافِلَةُ المَدْرَسَةِ</h4>
+    <span class="text-[9px] font-black bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full">جَمْعٌ مُتَكَرِّرٌ</span>
+  </div>
+  <div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5 text-[11px] font-bold text-slate-800 leading-relaxed">
+    فِي حَافِلَةِ المَدْرَسَةِ <b>4 صُفُوفٍ</b>، فِي كُلِّ صَفٍّ <b>8 تَلَامِيذَ</b>.
+    ثُمَّ رَكِبَ <b>5 تَلَامِيذَ</b> إِضَافِيِّينَ فِي مَحَطَّةِ مِلْيَار.
+  </div>
+  <div class="space-y-2">
+    <div class="border border-rose-200 rounded-xl p-2 space-y-1.5">
+      <div class="text-xs font-black text-rose-900">1) كَمْ تِلْمِيذًا فِي الصُّفُوفِ الأَرْبَعَةِ؟</div>
+      <div class="flex gap-2">
+        <input id="sit3-q1" type="number" class="flex-1 p-2 rounded-xl border-2 border-rose-200 text-center font-black text-sm" placeholder="؟"/>
+        <button type="button" class="bg-rose-600 text-white font-black text-[10px] px-3 rounded-xl cursor-pointer" onclick="checkSit3(1)">✓</button>
+      </div>
+      <div id="sit3-fb1" class="hidden text-[10px] font-black p-1.5 rounded-lg"></div>
+    </div>
+    <div class="border border-rose-200 rounded-xl p-2 space-y-1.5">
+      <div class="text-xs font-black text-rose-900">2) كَمْ أَصْبَحَ عَدَدُ التَّلَامِيذِ بَعْدَ المَحَطَّةِ؟</div>
+      <div class="flex gap-2">
+        <input id="sit3-q2" type="number" class="flex-1 p-2 rounded-xl border-2 border-rose-200 text-center font-black text-sm" placeholder="؟"/>
+        <button type="button" class="bg-rose-600 text-white font-black text-[10px] px-3 rounded-xl cursor-pointer" onclick="checkSit3(2)">✓</button>
+      </div>
+      <div id="sit3-fb2" class="hidden text-[10px] font-black p-1.5 rounded-lg"></div>
+    </div>
+    <div class="border border-rose-200 rounded-xl p-2 space-y-1.5">
+      <div class="text-xs font-black text-rose-900">3) إِذَا نَزَلَ 12 تِلْمِيذًا، كَمْ يَبْقَى؟</div>
+      <div class="flex gap-2">
+        <input id="sit3-q3" type="number" class="flex-1 p-2 rounded-xl border-2 border-rose-200 text-center font-black text-sm" placeholder="؟"/>
+        <button type="button" class="bg-rose-600 text-white font-black text-[10px] px-3 rounded-xl cursor-pointer" onclick="checkSit3(3)">✓</button>
+      </div>
+      <div id="sit3-fb3" class="hidden text-[10px] font-black p-1.5 rounded-lg"></div>
+    </div>
+  </div>
+  <div class="bg-pink-50 border border-pink-200 rounded-xl p-2.5 space-y-2">
+    <div class="text-[11px] font-black text-pink-900">🧠 أَسْئِلَةٌ ذَكِيَّةٌ</div>
+    <div id="sit3-smart-q" class="text-xs font-bold text-slate-800">—</div>
+    <input id="sit3-smart-input" type="number" class="w-full p-2 rounded-xl border-2 border-pink-200 text-center font-black text-sm" placeholder="؟" onkeydown="if(event.key==='Enter')checkSit3Smart()"/>
+    <div class="flex gap-2">
+      <button type="button" class="flex-1 bg-pink-500 text-white font-black text-xs py-2 rounded-xl cursor-pointer" onclick="checkSit3Smart()">تَحَقَّقْ</button>
+      <button type="button" class="bg-slate-200 text-slate-700 font-black text-xs px-3 py-2 rounded-xl cursor-pointer" onclick="nextSit3Smart()">سَؤَالٌ آخَرُ 🔄</button>
+    </div>
+    <div id="sit3-smart-fb" class="hidden text-[11px] font-black p-2 rounded-xl"></div>
+  </div>
+</div>
+
+<!-- تمارين مكثّفة: الأعداد 1 و 2 و 3 فقط -->
+<div class="bg-white border-2 border-lime-400 rounded-2xl p-3 space-y-3 shadow-sm" id="ex-123-block">
+  <div class="flex items-center justify-between gap-2 flex-wrap">
+    <h4 class="text-sm font-black text-lime-950">1️⃣2️⃣3️⃣ تَمَارِينُ الأَعْدَادِ 1 وَ 2 وَ 3 فَقَطْ</h4>
+    <span class="text-[9px] font-black bg-lime-100 text-lime-800 px-2 py-0.5 rounded-full">أَسَاسٌ</span>
+  </div>
+  <p class="text-[11px] font-bold text-slate-600">ضَرْبٌ · جَمْعٌ · طَرْحٌ · تَكْرَارٌ — دُونَ أَيِّ عَدَدٍ أَكْبَرَ مِنْ 3 فِي العَامِلَيْنِ.</p>
+
+  <div class="bg-lime-50 border border-lime-200 rounded-xl p-3 space-y-2 text-center">
+    <div class="text-2xl font-black text-lime-800 font-mono" id="ex123-question">2 × 3 = ؟</div>
+    <div class="grid grid-cols-3 gap-2" id="ex123-choices"></div>
+    <input id="ex123-input" type="number" class="w-28 mx-auto block p-2 text-center text-lg font-black border-2 border-lime-300 rounded-xl" placeholder="؟" onkeydown="if(event.key==='Enter')checkEx123()"/>
+    <button type="button" class="w-full bg-lime-600 text-white font-black text-xs py-2.5 rounded-xl cursor-pointer" onclick="checkEx123()">✅ تَحَقَّقْ</button>
+    <div id="ex123-fb" class="hidden text-xs font-black p-2 rounded-xl"></div>
+    <div class="flex justify-between text-[10px] font-bold text-slate-600">
+      <span>صَحِيحٌ: <span id="ex123-ok" class="text-emerald-600">0</span></span>
+      <button type="button" class="text-lime-700 underline cursor-pointer" onclick="nextEx123()">تَمْرِينٌ جَدِيدٌ 🔄</button>
+      <span>خَطَأٌ: <span id="ex123-bad" class="text-rose-600">0</span></span>
+    </div>
+  </div>
+
+  <!-- بطاقات سريعة للجداول 1 2 3 -->
+  <div class="grid grid-cols-3 gap-1.5 text-center text-[10px] font-black">
+    <div class="bg-red-50 border border-red-200 rounded-xl p-2 space-y-0.5">
+      <div class="text-red-700">جَدْوَلُ 1</div>
+      <div>1×1=1</div><div>1×2=2</div><div>1×3=3</div>
+    </div>
+    <div class="bg-blue-50 border border-blue-200 rounded-xl p-2 space-y-0.5">
+      <div class="text-blue-700">جَدْوَلُ 2</div>
+      <div>2×1=2</div><div>2×2=4</div><div>2×3=6</div>
+    </div>
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-2 space-y-0.5">
+      <div class="text-amber-700">جَدْوَلُ 3</div>
+      <div>3×1=3</div><div>3×2=6</div><div>3×3=9</div>
+    </div>
+  </div>
+
+  <!-- سلسلة تمارين ثابتة -->
+  <div class="space-y-1.5" id="ex123-fixed">
+    <div class="text-[11px] font-black text-lime-900">📝 سِلْسِلَةُ تَمَارِينَ (1–2–3)</div>
+    <!-- تُملأ من JS -->
+  </div>
+  <button type="button" class="w-full bg-lime-700 text-white font-black text-xs py-2 rounded-xl cursor-pointer" onclick="checkEx123Fixed()">✅ تَحَقَّقْ مِنَ السِّلْسِلَةِ</button>
+  <div id="ex123-fixed-fb" class="hidden text-xs font-black p-2 rounded-xl"></div>
+
+  <!-- أسئلة ذكية 1-2-3 -->
+  <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 space-y-2">
+    <div class="text-[11px] font-black text-emerald-900">🧠 أَسْئِلَةٌ ذَكِيَّةٌ (1–2–3)</div>
+    <div id="ex123-smart-q" class="text-xs font-bold text-slate-800">—</div>
+    <input id="ex123-smart-input" type="number" class="w-full p-2 rounded-xl border-2 border-emerald-200 text-center font-black text-sm" placeholder="؟" onkeydown="if(event.key==='Enter')checkEx123Smart()"/>
+    <div class="flex gap-2">
+      <button type="button" class="flex-1 bg-emerald-600 text-white font-black text-xs py-2 rounded-xl cursor-pointer" onclick="checkEx123Smart()">تَحَقَّقْ</button>
+      <button type="button" class="bg-slate-200 text-slate-700 font-black text-xs px-3 py-2 rounded-xl cursor-pointer" onclick="nextEx123Smart()">سَؤَالٌ آخَرُ 🔄</button>
+    </div>
+    <div id="ex123-smart-fb" class="hidden text-[11px] font-black p-2 rounded-xl"></div>
+  </div>
+</div>
+
+<!-- درس: جمع وطرح بالاحتفاظ + أقواس -->
+<div class="bg-white border-2 border-blue-400 rounded-2xl p-3 space-y-3 shadow-sm" id="ex-ops-carry">
+  <div class="flex items-center justify-between gap-2 flex-wrap">
+    <h4 class="text-sm font-black text-blue-950">➕ تَمْرِينُ الجَمْعِ وَالطَّرْحِ بِالاِحْتِفَاظِ</h4>
+    <button type="button" onclick="resetOpsCarry()" class="text-[10px] font-black bg-rose-100 text-rose-800 px-2 py-1 rounded-lg border border-rose-300 cursor-pointer">🔄 تَصْفِيرٌ</button>
+  </div>
+  <p class="text-[11px] font-bold text-slate-600">أَكْمِلِ النَّاتِجَ (جَمْعٌ / طَرْحٌ بِالاِحْتِفَاظِ أَوِ الاِسْتِعَارَةِ):</p>
+  <div class="space-y-1.5" id="ops-carry-list"></div>
+  <button type="button" onclick="checkOpsCarry()" class="w-full bg-blue-600 text-white font-black text-xs py-2.5 rounded-xl cursor-pointer">✅ تَحَقَّقْ</button>
+  <div id="ops-carry-fb" class="hidden text-xs font-black p-2 rounded-xl"></div>
+
+  <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2.5 space-y-2">
+    <div class="text-[11px] font-black text-indigo-900">📐 حِسَابٌ بِالأَقْوَاسِ</div>
+    <div class="space-y-1.5" id="ops-paren-list"></div>
+    <button type="button" onclick="checkOpsParen()" class="w-full bg-indigo-600 text-white font-black text-xs py-2 rounded-xl cursor-pointer">✅ تَحَقَّقْ مِنَ الأَقْوَاسِ</button>
+    <div id="ops-paren-fb" class="hidden text-xs font-black p-2 rounded-xl"></div>
+  </div>
+</div>
+
+<!-- وضعية: مكتبة أحمد — النقود -->
+<div class="bg-white border-2 border-amber-400 rounded-2xl p-3 space-y-3 shadow-sm" id="sit-ahmed-shop">
+  <div class="flex items-center justify-between gap-2 flex-wrap">
+    <h4 class="text-sm font-black text-amber-950">🎁 وَضْعِيَّةٌ: أَحْمَدُ فِي المَكْتَبَةِ</h4>
+    <button type="button" onclick="resetAhmedShop()" class="text-[10px] font-black bg-rose-100 text-rose-800 px-2 py-1 rounded-lg border border-rose-300 cursor-pointer">🔄 تَصْفِيرٌ</button>
+  </div>
+  <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-[11px] font-bold text-slate-800 leading-relaxed">
+    أَخَذَ أَحْمَدُ <b>725 مِلِيمًا</b> مِنْ مُدَّخَرَاتِهِ لِيَشْتَرِيَ هَدِيَّةً لِصَدِيقِهِ أَمِينٍ بِمُنَاسَبَةِ عِيدِ مِيلَادِهِ.
+    فَكَّرَ فِي شِرَاءِ شَيْئَيْنِ مِنْ بَيْنِ هَذِهِ الأَشْيَاءِ:
+  </div>
+  <div class="grid grid-cols-3 gap-1.5 text-center text-[10px] font-black">
+    <div class="bg-sky-50 border border-sky-200 rounded-xl p-2">🖊️<br/>قَلَمُ حِبْرٍ<br/><span class="text-sky-700">565 مِلِيم</span></div>
+    <div class="bg-pink-50 border border-pink-200 rounded-xl p-2">🌹<br/>بِطَاقَةُ تَهْنِئَةٍ<br/><span class="text-pink-700">285 مِلِيم</span></div>
+    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2">📗<br/>مَجَلَّةُ الأَطْفَالِ<br/><span class="text-emerald-700">350 مِلِيم</span></div>
+  </div>
+  <div class="space-y-2">
+    <div class="border border-amber-200 rounded-xl p-2 space-y-1">
+      <div class="text-xs font-black text-amber-900">1) ثَمَنُ القَلَمِ + البِطَاقَةِ؟</div>
+      <div class="flex gap-2">
+        <input id="ahmed-q1" type="number" class="flex-1 p-2 rounded-xl border-2 border-amber-200 text-center font-black text-sm" placeholder="مِلِيم"/>
+        <button type="button" class="bg-amber-600 text-white font-black text-[10px] px-3 rounded-xl cursor-pointer" onclick="checkAhmed(1)">✓</button>
+      </div>
+      <div id="ahmed-fb1" class="hidden text-[10px] font-black p-1.5 rounded-lg"></div>
+    </div>
+    <div class="border border-amber-200 rounded-xl p-2 space-y-1">
+      <div class="text-xs font-black text-amber-900">2) ثَمَنُ البِطَاقَةِ + المَجَلَّةِ؟</div>
+      <div class="flex gap-2">
+        <input id="ahmed-q2" type="number" class="flex-1 p-2 rounded-xl border-2 border-amber-200 text-center font-black text-sm" placeholder="مِلِيم"/>
+        <button type="button" class="bg-amber-600 text-white font-black text-[10px] px-3 rounded-xl cursor-pointer" onclick="checkAhmed(2)">✓</button>
+      </div>
+      <div id="ahmed-fb2" class="hidden text-[10px] font-black p-1.5 rounded-lg"></div>
+    </div>
+    <div class="border border-amber-200 rounded-xl p-2 space-y-1">
+      <div class="text-xs font-black text-amber-900">3) ثَمَنُ القَلَمِ + المَجَلَّةِ؟</div>
+      <div class="flex gap-2">
+        <input id="ahmed-q3" type="number" class="flex-1 p-2 rounded-xl border-2 border-amber-200 text-center font-black text-sm" placeholder="مِلِيم"/>
+        <button type="button" class="bg-amber-600 text-white font-black text-[10px] px-3 rounded-xl cursor-pointer" onclick="checkAhmed(3)">✓</button>
+      </div>
+      <div id="ahmed-fb3" class="hidden text-[10px] font-black p-1.5 rounded-lg"></div>
+    </div>
+    <div class="border border-amber-200 rounded-xl p-2 space-y-1">
+      <div class="text-xs font-black text-amber-900">4) أَيُّ زَوْجٍ يَسْتَطِيعُ أَحْمَدُ شِرَاءَهُ؟ (1=قلم+بطاقة · 2=بطاقة+مجلة · 3=قلم+مجلة)</div>
+      <div class="flex gap-2">
+        <input id="ahmed-q4" type="number" class="flex-1 p-2 rounded-xl border-2 border-amber-200 text-center font-black text-sm" placeholder="1 أَوْ 2 أَوْ 3"/>
+        <button type="button" class="bg-amber-600 text-white font-black text-[10px] px-3 rounded-xl cursor-pointer" onclick="checkAhmed(4)">✓</button>
+      </div>
+      <div id="ahmed-fb4" class="hidden text-[10px] font-black p-1.5 rounded-lg"></div>
+    </div>
+    <div class="border border-amber-200 rounded-xl p-2 space-y-1">
+      <div class="text-xs font-black text-amber-900">5) إِذَا اشْتَرَى البِطَاقَةَ وَالمَجَلَّةَ، كَمْ يَبْقَى مَعَهُ؟</div>
+      <div class="flex gap-2">
+        <input id="ahmed-q5" type="number" class="flex-1 p-2 rounded-xl border-2 border-amber-200 text-center font-black text-sm" placeholder="مِلِيم"/>
+        <button type="button" class="bg-amber-600 text-white font-black text-[10px] px-3 rounded-xl cursor-pointer" onclick="checkAhmed(5)">✓</button>
+      </div>
+      <div id="ahmed-fb5" class="hidden text-[10px] font-black p-1.5 rounded-lg"></div>
+    </div>
+  </div>
+  <div class="bg-orange-50 border border-orange-200 rounded-xl p-2.5 space-y-2">
+    <div class="text-[11px] font-black text-orange-900">🧠 أَسْئِلَةٌ ذَكِيَّةٌ</div>
+    <div id="ahmed-smart-q" class="text-xs font-bold text-slate-800">—</div>
+    <input id="ahmed-smart-input" type="number" class="w-full p-2 rounded-xl border-2 border-orange-200 text-center font-black text-sm" placeholder="؟" onkeydown="if(event.key==='Enter')checkAhmedSmart()"/>
+    <div class="flex gap-2">
+      <button type="button" class="flex-1 bg-orange-500 text-white font-black text-xs py-2 rounded-xl cursor-pointer" onclick="checkAhmedSmart()">تَحَقَّقْ</button>
+      <button type="button" class="bg-slate-200 text-slate-700 font-black text-xs px-3 py-2 rounded-xl cursor-pointer" onclick="nextAhmedSmart()">سَؤَالٌ آخَرُ 🔄</button>
+    </div>
+    <div id="ahmed-smart-fb" class="hidden text-[11px] font-black p-2 rounded-xl"></div>
+  </div>
+</div>
+
 <!-- ملخص الثلاثي الأول -->
 <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[10px] font-bold text-slate-700 space-y-1">
 <div class="font-black text-slate-900 text-xs mb-1">📚 الثُّلَاثِيُّ الأَوَّلُ 2026 (س3 أَسَاسِي — حِسَاب):</div>
 <div>• مُرَاجَعَةُ الأَعْدَادِ إِلَى 999 ثُمَّ الاِنْتِقَالُ نَحْوَ 9999</div>
-<div>• الجَمْعُ وَالطَّرْحُ بِالاِحْتِفَاظِ / الاِسْتِعَارَةِ</div>
-<div>• بِدَايَةُ جَدَاوِلِ الضَّرْبِ (2 ← 5 ثُمَّ 6 ← 9)</div>
+<div>• الجَمْعُ وَالطَّرْحُ بِالاِحْتِفَاظِ / الاِسْتِعَارَةِ + الأَقْوَاسُ</div>
+<div>• جَدَاوِلُ الضَّرْبِ: <b>1–2–3 أَوَّلًا</b> ثُمَّ 4 ثُمَّ 5–7</div>
 <div>• النُّقُودُ التُّونِسِيَّةُ (المِلِيم) وَحَلُّ وَضْعِيَّاتٍ</div>
 <div>• تَعَرُّفُ المُرَبَّعِ وَالمُسْتَطِيلِ وَمُحِيطِهِمَا</div>
 </div>
@@ -856,6 +1226,78 @@
       ⏹️ إِيقَافُ الصَّوْتِ
     </button>
 </div>
+
+<!-- English Unit 1 — No Popcorn -->
+<div class="bg-white border-2 border-indigo-300 rounded-2xl p-3 space-y-3 shadow-sm" id="english-no-popcorn">
+  <div class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white p-3 rounded-xl flex items-center justify-between">
+    <div>
+      <div class="text-[10px] font-bold text-indigo-100">Unit 1 · At School · 🎵 أُنْشُودَةٌ إِنْجِلِيزِيَّةٌ</div>
+      <h4 class="text-sm font-black">🍿 No Popcorn — أُنْشُودَةُ البُوبْكُورْن</h4>
+    </div>
+    <button type="button" class="bg-white/20 hover:bg-white/30 text-white text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer" onclick="stopSpeaking()">⏹️ Stop</button>
+  </div>
+
+  <!-- C. Practice the words -->
+  <div class="space-y-2">
+    <div class="flex items-center justify-between">
+      <span class="text-xs font-black text-indigo-900">C. Practice the words. Make sentences.</span>
+      <button type="button" class="text-[10px] bg-indigo-100 text-indigo-800 font-black px-2 py-1 rounded-lg cursor-pointer" onclick="speakEnglishWords()">🔊 Words</button>
+    </div>
+    <div class="grid grid-cols-5 gap-1.5 text-center text-[10px] font-bold">
+      <button type="button" class="bg-amber-50 border border-amber-200 rounded-xl p-1.5 cursor-pointer active:scale-95" onclick="speakEnglish('popcorn')">🍿<br/>popcorn</button>
+      <button type="button" class="bg-pink-50 border border-pink-200 rounded-xl p-1.5 cursor-pointer active:scale-95" onclick="speakEnglish('candy')">🍬<br/>candy</button>
+      <button type="button" class="bg-yellow-50 border border-yellow-200 rounded-xl p-1.5 cursor-pointer active:scale-95" onclick="speakEnglish('peanuts')">🥜<br/>peanuts</button>
+      <button type="button" class="bg-orange-50 border border-orange-200 rounded-xl p-1.5 cursor-pointer active:scale-95" onclick="speakEnglish('crackers')">🍘<br/>crackers</button>
+      <button type="button" class="bg-blue-50 border border-blue-200 rounded-xl p-1.5 cursor-pointer active:scale-95" onclick="speakEnglish('potato chips')">🥔<br/>potato chips</button>
+    </div>
+    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2.5 space-y-1">
+      <div class="text-[10px] font-black text-indigo-800">Example:</div>
+      <button type="button" class="w-full text-left text-xs font-bold text-slate-800 py-1 cursor-pointer hover:text-indigo-700" onclick="speakEnglish('I have some popcorn.')">🔊 I have some <span class="text-rose-600">popcorn</span>.</button>
+      <button type="button" class="w-full text-left text-xs font-bold text-slate-800 py-1 cursor-pointer hover:text-indigo-700" onclick="speakEnglish('I don\'t have any candy.')">🔊 I don't have any <span class="text-rose-600">candy</span>.</button>
+    </div>
+    <!-- Make sentences practice -->
+    <div class="space-y-1.5">
+      <div class="text-[11px] font-black text-slate-700">Make sentences (tap 🔊):</div>
+      <button type="button" class="w-full text-left bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold cursor-pointer hover:border-indigo-300" onclick="speakEnglish('I have some peanuts.')">🔊 I have some peanuts.</button>
+      <button type="button" class="w-full text-left bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold cursor-pointer hover:border-indigo-300" onclick="speakEnglish('I don\'t have any crackers.')">🔊 I don't have any crackers.</button>
+      <button type="button" class="w-full text-left bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold cursor-pointer hover:border-indigo-300" onclick="speakEnglish('I have some potato chips.')">🔊 I have some potato chips.</button>
+      <button type="button" class="w-full text-left bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold cursor-pointer hover:border-indigo-300" onclick="speakEnglish('I don\'t have any popcorn.')">🔊 I don't have any popcorn.</button>
+    </div>
+  </div>
+
+  <!-- D. الأنشودة -->
+  <div class="space-y-2 border-t border-indigo-100 pt-2">
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <span class="text-xs font-black text-indigo-900">🎵 D. الأُنْشُودَةُ — Listen and sing</span>
+      <button type="button" class="bg-gradient-to-r from-rose-500 to-pink-600 text-white text-[10px] font-black px-3 py-1.5 rounded-xl cursor-pointer shadow" onclick="singNoPopcorn()">🎶 غَنِّ الأُنْشُودَةَ كَامِلَةً</button>
+    </div>
+    <p class="text-[10px] font-bold text-slate-500">اِضْغَطِي عَلَى كُلِّ مَقْطَعٍ لِتَسْمَعِيهِ كَأُنْشُودَةٍ (بَطِيءٌ وَوَاضِحٌ)</p>
+    <div class="bg-gradient-to-b from-amber-50 to-rose-50 border-2 border-amber-200 rounded-xl p-3 space-y-2 text-xs font-bold text-slate-800 leading-relaxed" id="no-popcorn-lyrics">
+      <div class="text-[9px] font-black text-amber-700 uppercase tracking-wide">Verse 1</div>
+      <button type="button" class="w-full text-left cursor-pointer hover:bg-white/80 rounded-lg px-2 py-1.5 border border-transparent hover:border-amber-200" onclick="speakEnglishSong('I have some candy.')">I have some candy,</button>
+      <button type="button" class="w-full text-left cursor-pointer hover:bg-white/80 rounded-lg px-2 py-1.5 border border-transparent hover:border-amber-200" onclick="speakEnglishSong('I have some grapes,')">I have some grapes,</button>
+      <button type="button" class="w-full text-left cursor-pointer hover:bg-white/80 rounded-lg px-2 py-1.5 border border-transparent hover:border-amber-200" onclick="speakEnglishSong('but I don\'t have any popcorn.')">but I don't have any popcorn.</button>
+      <div class="text-[9px] font-black text-rose-700 uppercase tracking-wide pt-1">Chorus</div>
+      <button type="button" class="w-full text-left cursor-pointer hover:bg-rose-100 rounded-lg px-2 py-1.5 text-rose-700 border border-transparent hover:border-rose-200" onclick="speakEnglishSong('No popcorn, no popcorn,')">No popcorn, no popcorn,</button>
+      <button type="button" class="w-full text-left cursor-pointer hover:bg-rose-100 rounded-lg px-2 py-1.5 text-rose-700 border border-transparent hover:border-rose-200" onclick="speakEnglishSong('I don\'t have any popcorn!')">I don't have any popcorn!</button>
+      <div class="text-[9px] font-black text-amber-700 uppercase tracking-wide pt-1">Verse 2</div>
+      <button type="button" class="w-full text-left cursor-pointer hover:bg-white/80 rounded-lg px-2 py-1.5 border border-transparent hover:border-amber-200" onclick="speakEnglishSong('Do you want some grapes?')">Do you want some grapes?</button>
+      <button type="button" class="w-full text-left cursor-pointer hover:bg-white/80 rounded-lg px-2 py-1.5 border border-transparent hover:border-amber-200" onclick="speakEnglishSong('I have some, but I don\'t have any popcorn.')">I have some, but I don't have any popcorn.</button>
+      <button type="button" class="w-full text-left cursor-pointer hover:bg-white/80 rounded-lg px-2 py-1.5 border border-transparent hover:border-amber-200" onclick="speakEnglishSong('Do you want some peanuts?')">Do you want some peanuts?</button>
+      <button type="button" class="w-full text-left cursor-pointer hover:bg-white/80 rounded-lg px-2 py-1.5 border border-transparent hover:border-amber-200" onclick="speakEnglishSong('I have some peanuts, but I don\'t have any popcorn.')">I have some peanuts, but I don't have any popcorn.</button>
+      <div class="text-[9px] font-black text-rose-700 uppercase tracking-wide pt-1">Chorus + Ending</div>
+      <button type="button" class="w-full text-left cursor-pointer hover:bg-rose-100 rounded-lg px-2 py-1.5 text-rose-700 border border-transparent hover:border-rose-200" onclick="speakEnglishSong('No popcorn, no popcorn, I don\'t have any popcorn.')">No popcorn, no popcorn,<br/>I don't have any popcorn.</button>
+      <button type="button" class="w-full text-left cursor-pointer hover:bg-rose-100 rounded-lg px-2 py-1.5 text-rose-700 border border-transparent hover:border-rose-200" onclick="speakEnglishSong('I want some popcorn, yes, I do.')">I want some popcorn, yes, I do.</button>
+      <button type="button" class="w-full text-left cursor-pointer hover:bg-rose-100 rounded-lg px-2 py-1.5 text-rose-700 border border-transparent hover:border-rose-200" onclick="speakEnglishSong('I love popcorn! I do, too!')">I love popcorn! I do, too!</button>
+    </div>
+  </div>
+
+  <label class="flex items-center gap-2 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-2 cursor-pointer">
+    <input type="checkbox" id="english-lesson-done" class="w-4 h-4 accent-indigo-600" onchange="if(this.checked&&typeof addStars==='function')addStars(10)"/>
+    <span class="text-xs font-black text-indigo-900">⭐ I can do this lesson.</span>
+  </label>
+</div>
+
 </div>
 <!-- ============================================== -->
 <!-- 5. قسم قواعد اللغة -->
@@ -885,10 +1327,132 @@
 <div class="bg-gradient-to-r from-teal-500 to-cyan-600 text-white p-4 rounded-2xl shadow flex items-center justify-between">
 <div>
 <h3 class="text-lg font-black">الإِيقَاظُ العِلْمِيُّ 🔬</h3>
-<p class="text-xs text-teal-100">حَرَكَاتُ التَّنَفُّسِ: الشَّهِيقُ وَالزَّفِيرُ</p>
+<p class="text-xs text-teal-100">الحَيَوَانَاتُ · الحَرَكَةُ · السِّبَاحَةُ · التَّنَفُّسُ</p>
 </div>
-<span class="text-4xl">🫁</span>
+<span class="text-4xl">🦁</span>
 </div>
+
+<!-- زر التصفير -->
+<div class="flex gap-2">
+<button type="button" onclick="resetScienceLesson()" class="flex-1 bg-rose-100 hover:bg-rose-200 text-rose-800 font-black text-xs py-2.5 rounded-xl border-2 border-rose-300 cursor-pointer">🔄 تَصْفِيرُ الإِجَابَاتِ</button>
+<button type="button" onclick="speakVoice('هَيَّا نَتَعَلَّمُ عَنِ الحَيَوَانَاتِ وَالحَرَكَةِ')" class="bg-teal-100 text-teal-800 font-black text-xs px-3 py-2.5 rounded-xl border-2 border-teal-300 cursor-pointer">🔊</button>
+</div>
+
+<!-- درس 1: تصنيف الحيوانات حسب الحركة -->
+<div class="bg-white border-2 border-teal-300 rounded-2xl p-3 space-y-3 shadow-sm" id="sci-classify">
+<div class="flex items-center justify-between flex-wrap gap-1">
+<h4 class="text-sm font-black text-teal-950">🦁 تَصْنِيفُ الحَيَوَانَاتِ حَسَبَ الحَرَكَةِ</h4>
+<span class="text-[9px] font-black bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full">تَمَارِينُ العُطْلَةِ</span>
+</div>
+<p class="text-[11px] font-bold text-slate-600">اِخْتَرِ النَّوْعَ الصَّحِيحَ لِكُلِّ حَيَوَانٍ:</p>
+<div class="space-y-2" id="sci-animal-list">
+<!-- تُملأ من JS -->
+</div>
+<button type="button" onclick="checkSciClassify()" class="w-full bg-teal-600 text-white font-black text-xs py-2.5 rounded-xl cursor-pointer">✅ تَحَقَّقْ مِنَ التَّصْنِيفِ</button>
+<div id="sci-classify-fb" class="hidden text-xs font-black p-2 rounded-xl"></div>
+</div>
+
+<!-- درس 2: كيف تسبح؟ -->
+<div class="bg-white border-2 border-cyan-300 rounded-2xl p-3 space-y-3 shadow-sm" id="sci-swim">
+<h4 class="text-sm font-black text-cyan-950">🌊 كَيْفَ تَسْبَحُ هَذِهِ الحَيَوَانَاتُ؟</h4>
+<div class="space-y-2">
+<div class="border border-cyan-200 rounded-xl p-2 space-y-1">
+<div class="text-xs font-black text-cyan-900">🐟 السَّمَكَةُ تَسْبَحُ فِي المَاءِ بِوَاسِطَةِ…</div>
+<div class="grid grid-cols-2 gap-1.5">
+<button type="button" data-swim="fish" data-ans="fins" class="sci-swim-btn py-2 bg-cyan-50 border border-cyan-200 rounded-lg text-[11px] font-bold cursor-pointer" onclick="pickSciSwim(this,'fish','fins')">الزَّعَانِفِ</button>
+<button type="button" data-swim="fish" data-ans="wings" class="sci-swim-btn py-2 bg-cyan-50 border border-cyan-200 rounded-lg text-[11px] font-bold cursor-pointer" onclick="pickSciSwim(this,'fish','wings')">الأَجْنِحَةِ</button>
+</div>
+</div>
+<div class="border border-cyan-200 rounded-xl p-2 space-y-1">
+<div class="text-xs font-black text-cyan-900">🐸 الضِّفْدَعَةُ تَسْبَحُ فِي المَاءِ بِوَاسِطَةِ…</div>
+<div class="grid grid-cols-2 gap-1.5">
+<button type="button" class="sci-swim-btn py-2 bg-cyan-50 border border-cyan-200 rounded-lg text-[11px] font-bold cursor-pointer" onclick="pickSciSwim(this,'frog','web')">أَصَابِعَ مُرْتَبِطَةٍ بِغِشَاءٍ</button>
+<button type="button" class="sci-swim-btn py-2 bg-cyan-50 border border-cyan-200 rounded-lg text-[11px] font-bold cursor-pointer" onclick="pickSciSwim(this,'frog','legs')">قَوَائِمَ طَوِيلَةٍ فَقَطْ</button>
+</div>
+</div>
+<div class="border border-cyan-200 rounded-xl p-2 space-y-1">
+<div class="text-xs font-black text-cyan-900">🐙 الأُخْطُبُوطُ يَتَنَقَّلُ فِي المَاءِ بِوَاسِطَةِ…</div>
+<div class="grid grid-cols-2 gap-1.5">
+<button type="button" class="sci-swim-btn py-2 bg-cyan-50 border border-cyan-200 rounded-lg text-[11px] font-bold cursor-pointer" onclick="pickSciSwim(this,'octopus','arms')">أَذْرُعِهِ</button>
+<button type="button" class="sci-swim-btn py-2 bg-cyan-50 border border-cyan-200 rounded-lg text-[11px] font-bold cursor-pointer" onclick="pickSciSwim(this,'octopus','fins')">الزَّعَانِفِ</button>
+</div>
+</div>
+</div>
+<div id="sci-swim-fb" class="hidden text-xs font-black p-2 rounded-xl"></div>
+</div>
+
+<!-- درس 3: لماذا تسبح الضفدعة والبطة جيداً؟ -->
+<div class="bg-white border-2 border-sky-300 rounded-2xl p-3 space-y-3 shadow-sm" id="sci-why">
+<h4 class="text-sm font-black text-sky-950">🦆 لِمَاذَا تَسْبَحُ الضِّفْدَعَةُ وَالبَطَّةُ جَيِّدًا فِي المَاءِ؟</h4>
+<div class="space-y-1.5">
+<button type="button" class="sci-why-btn w-full text-right py-2.5 px-3 bg-sky-50 border-2 border-sky-200 rounded-xl text-xs font-bold cursor-pointer" onclick="pickSciWhy(this,false)">لِأَنَّ لَهُمَا قَوَائِمَ عَلَى شَكْلِ الحَرْفِ</button>
+<button type="button" class="sci-why-btn w-full text-right py-2.5 px-3 bg-sky-50 border-2 border-sky-200 rounded-xl text-xs font-bold cursor-pointer" onclick="pickSciWhy(this,true)">لِارْتِبَاطِ أَصَابِعِهِمَا بِغِشَاءٍ</button>
+<button type="button" class="sci-why-btn w-full text-right py-2.5 px-3 bg-sky-50 border-2 border-sky-200 rounded-xl text-xs font-bold cursor-pointer" onclick="pickSciWhy(this,false)">لِأَنَّ جِسْمَهُمَا صَغِيرٌ</button>
+</div>
+<div id="sci-why-fb" class="hidden text-xs font-black p-2 rounded-xl"></div>
+</div>
+
+<!-- درس 4: القوائم -->
+<div class="bg-white border-2 border-emerald-300 rounded-2xl p-3 space-y-3 shadow-sm" id="sci-limbs">
+<h4 class="text-sm font-black text-emerald-950">🦵 القَوَائِمُ — لِمَاذَا؟</h4>
+<div class="space-y-2">
+<div class="border border-emerald-200 rounded-xl p-2">
+<div class="text-xs font-black text-emerald-900 mb-1">قَوَائِمُ طَوِيلَةٌ وَقَوِيَّةٌ ← ؟</div>
+<div class="grid grid-cols-2 gap-1.5">
+<button type="button" class="sci-limb-btn py-2 bg-emerald-50 border border-emerald-200 rounded-lg text-[11px] font-bold cursor-pointer" onclick="pickSciLimb(this,'run',true)">لِلْعَدْوِ</button>
+<button type="button" class="sci-limb-btn py-2 bg-emerald-50 border border-emerald-200 rounded-lg text-[11px] font-bold cursor-pointer" onclick="pickSciLimb(this,'run',false)">لِلتَّسَلُّقِ</button>
+</div>
+</div>
+<div class="border border-emerald-200 rounded-xl p-2">
+<div class="text-xs font-black text-emerald-900 mb-1">قَوَائِمُ مُزَوَّدَةٌ بِمَخَالِبَ ← ؟</div>
+<div class="grid grid-cols-2 gap-1.5">
+<button type="button" class="sci-limb-btn py-2 bg-emerald-50 border border-emerald-200 rounded-lg text-[11px] font-bold cursor-pointer" onclick="pickSciLimb(this,'climb',false)">لِلْعَدْوِ</button>
+<button type="button" class="sci-limb-btn py-2 bg-emerald-50 border border-emerald-200 rounded-lg text-[11px] font-bold cursor-pointer" onclick="pickSciLimb(this,'climb',true)">لِلتَّسَلُّقِ</button>
+</div>
+</div>
+</div>
+<div id="sci-limbs-fb" class="hidden text-xs font-black p-2 rounded-xl"></div>
+</div>
+
+<!-- تمارين مميزة إضافية -->
+<div class="bg-white border-2 border-violet-300 rounded-2xl p-3 space-y-3 shadow-sm" id="sci-fun">
+<div class="flex items-center justify-between">
+<h4 class="text-sm font-black text-violet-950">✨ تَمَارِينُ مُمَيَّزَةٌ</h4>
+<span class="text-[9px] font-black bg-violet-100 text-violet-800 px-2 py-0.5 rounded-full">جَدِيدٌ</span>
+</div>
+
+<!-- مطابقة سريعة -->
+<div class="bg-violet-50 border border-violet-200 rounded-xl p-2.5 space-y-2">
+<div class="text-[11px] font-black text-violet-900">🎯 مَنْ أَنَا؟</div>
+<div id="sci-riddle-q" class="text-xs font-bold text-slate-800">—</div>
+<div class="grid grid-cols-2 gap-1.5" id="sci-riddle-choices"></div>
+<div id="sci-riddle-fb" class="hidden text-[11px] font-black p-1.5 rounded-lg"></div>
+<button type="button" onclick="nextSciRiddle()" class="w-full text-[10px] font-black text-violet-700 underline cursor-pointer">لُغْزٌ آخَرُ 🔄</button>
+</div>
+
+<!-- صح أم خطأ -->
+<div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 space-y-2">
+<div class="text-[11px] font-black text-amber-900">✔️ صَحٌّ أَمْ ❌ خَطَأٌ؟</div>
+<div id="sci-tf-q" class="text-xs font-bold text-slate-800">—</div>
+<div class="grid grid-cols-2 gap-2">
+<button type="button" onclick="checkSciTF(true)" class="py-2.5 bg-emerald-500 text-white font-black text-xs rounded-xl cursor-pointer">✔️ صَحٌّ</button>
+<button type="button" onclick="checkSciTF(false)" class="py-2.5 bg-rose-500 text-white font-black text-xs rounded-xl cursor-pointer">❌ خَطَأٌ</button>
+</div>
+<div id="sci-tf-fb" class="hidden text-[11px] font-black p-1.5 rounded-lg"></div>
+</div>
+
+<!-- ربط الحيوان بالحركة (سحب بصري بسيط) -->
+<div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5 space-y-2">
+<div class="text-[11px] font-black text-rose-900">🔗 أَكْمِلْ: الحَيَوَانُ ← الحَرَكَةُ</div>
+<div class="space-y-1.5" id="sci-match-list"></div>
+<button type="button" onclick="checkSciMatch()" class="w-full bg-rose-600 text-white font-black text-xs py-2 rounded-xl cursor-pointer">✅ تَحَقَّقْ</button>
+<div id="sci-match-fb" class="hidden text-[11px] font-black p-1.5 rounded-lg"></div>
+</div>
+</div>
+
+<!-- التنفس (محفوظ) -->
+<div class="bg-white border-2 border-teal-200 rounded-2xl p-3 space-y-2">
+<h4 class="text-sm font-black text-teal-950">🫁 حَرَكَاتُ التَّنَفُّسِ</h4>
 <div class="grid grid-cols-2 gap-2 text-center text-xs">
 <div class="bg-teal-50 border-2 border-teal-300 rounded-xl p-3">
 <span class="font-black text-teal-900 block mb-1">1. الشَّهِيقُ</span>
@@ -899,6 +1463,7 @@
 <span class="font-black text-cyan-900 block mb-1">2. الزَّفِيرُ</span>
 <span class="text-3xl">💨</span>
 <p class="text-[11px] text-cyan-800 font-bold mt-1">يَخْرُجُ الهَوَاءُ ⬇️ يَنْخَفِضُ الصَّدْرُ</p>
+</div>
 </div>
 </div>
 </div>
@@ -955,7 +1520,7 @@
 </nav>
 </main>
 <footer class="text-center text-xs text-amber-900 font-black space-y-1 pb-4">
-<p>💡 تطبيق أبطال الثالثة أساسي - ملف التلميذة ميرا الامورا (مدرسة مليار - أريانة، تونس)</p>
+<p>💡 تطبيق أبطال الثالثة أساسي - ملف التلميذة ميرا الأمورا (مدرسة مليار - أريانة، تونس)</p>
 <p class="text-[11px] text-amber-800/80 font-bold">يعمل متصلاً وبالكامل دون اتصال إنترنت عند تحميله على الهاتف أو الحاسوب 🇹🇳</p>
 </footer>
 <!-- ============================================== -->
@@ -968,7 +1533,7 @@
 <div class="flex items-center gap-2">
 <span class="text-2xl">✏️</span>
 <div>
-<h3 class="text-sm sm:text-base font-black">تَعْدِيلُ بَيَانَاتِ التِّلْمِيذَةِ (مِيرَا الاَمُورَا)</h3>
+<h3 class="text-sm sm:text-base font-black" id="profile-modal-title">تَعْدِيلُ بَيَانَاتِ التِّلْمِيذِ</h3>
 <p class="text-[10px] text-pink-100 font-bold">تحديث البيانات المدرسية والشخصية والصحية</p>
 </div>
 </div>
@@ -998,7 +1563,7 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
 <div>
 <label class="block text-[11px] font-black text-slate-700 mb-1">الاسْمُ وَاللَّقَبُ:</label>
-<input class="w-full font-black text-xs p-2 rounded-xl border-2 border-pink-200 focus:border-pink-500 focus:ring-0 text-right bg-slate-50 focus:bg-white" id="modal-input-name" placeholder="مِيرَا الاَمُورَا" type="text"/>
+<input class="w-full font-black text-xs p-2 rounded-xl border-2 border-pink-200 focus:border-pink-500 focus:ring-0 text-right bg-slate-50 focus:bg-white" id="modal-input-name" placeholder="مِيرَا الأَمُورَا" type="text"/>
 </div>
 <div>
 <label class="block text-[11px] font-black text-slate-700 mb-1">المَدْرَسَةُ الابْتِدَائِيَّةُ:</label>
@@ -1043,7 +1608,7 @@
 </div>
 <div>
 <label class="block text-[11px] font-black text-slate-700 mb-1">صِفَةُ وَلِيِّ الأَمْرِ:</label>
-<input class="w-full font-black text-xs p-2 rounded-xl border-2 border-pink-200 focus:border-pink-500 focus:ring-0 text-right bg-slate-50 focus:bg-white" id="modal-input-guardian" placeholder="السَّيِّد الاَمُورَا (وَلِيُّ الأَمْرِ)" type="text"/>
+<input class="w-full font-black text-xs p-2 rounded-xl border-2 border-pink-200 focus:border-pink-500 focus:ring-0 text-right bg-slate-50 focus:bg-white" id="modal-input-guardian" placeholder="السَّيِّد الأَمُورَا (وَلِيُّ الأَمْرِ)" type="text"/>
 </div>
 </div>
 <!-- الحساسيات والملاحظات -->
@@ -1074,7 +1639,7 @@
 <div class="space-y-1">
 <h3 class="text-base font-black text-rose-950">إِعَادَةُ تَعْيِينِ أَوْ حَذْفُ المِلَفِّ؟</h3>
 <p class="text-xs font-bold text-slate-600 leading-relaxed">
-      هَلْ أَنْتَ مُتَأَكِّدٌ مِنْ رَغْبَتِكَ فِي إِعَادَةِ ضَبْطِ بَيَانَاتِ البَطَلَةِ <b>مِيرَا الاَمُورَا</b> لِلْحَالَةِ الاِفْتِرَاضِيَّةِ أَوْ حَذْفِ التَّعْدِيلَاتِ المَحْفُوظَةِ؟
+      هَلْ أَنْتَ مُتَأَكِّدٌ مِنْ رَغْبَتِكَ فِي إِعَادَةِ ضَبْطِ بَيَانَاتِ البَطَلَةِ <b>مِيرَا الأَمُورَا</b> لِلْحَالَةِ الاِفْتِرَاضِيَّةِ أَوْ حَذْفِ التَّعْدِيلَاتِ المَحْفُوظَةِ؟
     </p>
 </div>
 <div class="bg-amber-50 p-2.5 rounded-xl border border-amber-200 text-[11px] font-bold text-amber-900 text-right">
@@ -1112,20 +1677,44 @@
   let stars = 335;
   const STARS_STORAGE_KEY = 'mira_tunisia_stars';
 
-  // البيانات الافتراضية للتلميذة ميرا الامورا - مدرسة مليار أريانة
+  // صورة افتراضية موحّدة (نفس الموجودة في HTML حتى لا تتغيّر بين الفتحات)
+  const DEFAULT_AVATAR_URL = "https://lh3.googleusercontent.com/aida-public/AB6AXuCrm-u9f7V1NIlfZQUTXgbLdviaXst12XpXgEeS1_kdX-8HdMGNyizlYkTAA7OedpC4ftN0JTdAPR-q7cUlIgqsmTsNXP5l6t7gIOoR8hUX3_bC4tsv5EOdES2to5sl4I8WI6qk7ReETSijRZxOke3xGoWMZ0bWK0fHfRMEzbrdALv-2cK6ADv78Hz5jwwqNrchIBBsWYAJKieFYBDsY8GjEZ2DxupprvOXlfws8B3UavYXFoh9T79r6Q";
+
+  function resolveAvatar(avatar, isEmoji, studentId) {
+    if (isEmoji && avatar && avatar !== '__LOCAL_AVATAR__') {
+      return { avatar: avatar, isEmoji: true };
+    }
+    if (avatar && String(avatar).startsWith('data:')) {
+      return { avatar: avatar, isEmoji: false };
+    }
+    if (avatar && (String(avatar).startsWith('http://') || String(avatar).startsWith('https://'))) {
+      return { avatar: avatar, isEmoji: false };
+    }
+    // محاولة استرجاع صورة محلية محفوظة
+    if (studentId && typeof loadAvatarForStudent === 'function') {
+      const loaded = loadAvatarForStudent(studentId);
+      if (loaded && String(loaded).startsWith('data:')) {
+        return { avatar: loaded, isEmoji: false };
+      }
+    }
+    // لا نعرض إيموجي بدل الصورة الأصلية
+    return { avatar: DEFAULT_AVATAR_URL, isEmoji: false };
+  }
+
+  // البيانات الافتراضية للتلميذة ميرا الأمورا - مدرسة مليار أريانة
   const DEFAULT_STUDENT_PROFILE = {
-    name: "مِيرَا الاَمُورَا",
+    name: "مِيرَا الأَمُورَا",
     school: "المَدْرَسَةُ الابْتِدَائِيَّةُ مِلْيَار - أَرِيَانَة",
     grade: "السَّنَةُ الثَّالِثَةُ أَسَاسِي - فَوْج (أ)",
     id: "TN-2026-AR-8012",
     birthdate: "2017-04-14",
     blood: "A+",
     phone: "98 223 344",
-    guardian: "السَّيِّد الاَمُورَا (وَلِيُّ الأَمْرِ)",
+    guardian: "السَّيِّد الأَمُورَا (وَلِيُّ الأَمْرِ)",
     height: "126 سم",
     weight: "25 كغ",
     allergy: "لَا تُوجَدُ حَسَاسِيَّةٌ دَوَائِيَّةٌ مَعْلُومَةٌ. تُفَضَّلُ اللَّمْجَةُ الصِّحِّيَّةُ الطَّازَجَةُ.",
-    avatar: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=300&q=80",
+    avatar: DEFAULT_AVATAR_URL,
     isEmoji: false
   };
 
@@ -1241,8 +1830,128 @@
   let currentProblemIdx = 0;
   let tempAvatarSrc = "";
 
+  function closeAppIntro() {
+    const ov = document.getElementById('app-intro-overlay');
+    const vid = document.getElementById('app-intro-video');
+    if (vid) {
+      try { vid.pause(); } catch (e) {}
+    }
+    if (ov) {
+      ov.style.transition = 'opacity 0.4s ease';
+      ov.style.opacity = '0';
+      setTimeout(() => {
+        ov.classList.add('hidden');
+        ov.style.display = 'none';
+        ov.style.pointerEvents = 'none';
+      }, 400);
+    }
+    try { sessionStorage.setItem('mira_intro_seen', '1'); } catch (e) {}
+  }
+  window.closeAppIntro = closeAppIntro;
+
+  function showIntroFallback(msg) {
+    const fb = document.getElementById('app-intro-fallback');
+    const st = document.getElementById('app-intro-status');
+    const vid = document.getElementById('app-intro-video');
+    if (vid) vid.style.display = 'none';
+    if (fb) fb.classList.remove('hidden');
+    if (st) st.innerText = msg || 'مِيرَا الأَمُورَا — اِضْغَطِي تَخَطِّي للْبَدْءِ';
+    // إغلاق تلقائي بعد 4 ثوانٍ من البديل
+    setTimeout(() => { try { closeAppIntro(); } catch (e) {} }, 4000);
+  }
+
+  function playAppIntro() {
+    const ov = document.getElementById('app-intro-overlay');
+    const vid = document.getElementById('app-intro-video');
+    const st = document.getElementById('app-intro-status');
+    if (!ov || !vid) return;
+
+    ov.classList.remove('hidden');
+    ov.style.display = 'flex';
+    ov.style.opacity = '1';
+    ov.style.pointerEvents = 'auto';
+
+    // مسارات محتملة حسب مكان رفع الملف على GitHub
+    const base = (function() {
+      try {
+        const u = window.location.href.split('?')[0].split('#')[0];
+        if (u.endsWith('.html')) return u.replace(/\/[^/]*\.html$/, '/');
+        if (!u.endsWith('/')) return u + '/';
+        return u;
+      } catch (e) { return './'; }
+    })();
+    const candidates = [
+      base + 'intro-meera.mp4',
+      './intro-meera.mp4',
+      'intro-meera.mp4',
+      base + 'artifacts/intro-meera.mp4',
+      '/intro-meera.mp4'
+    ];
+
+    let tried = 0;
+    let closed = false;
+    const safeClose = () => { if (!closed) { closed = true; closeAppIntro(); } };
+
+    vid.muted = true;
+    vid.playsInline = true;
+    vid.setAttribute('playsinline', '');
+    vid.setAttribute('webkit-playsinline', '');
+    vid.preload = 'auto';
+
+    vid.onended = function() { safeClose(); };
+
+    const tryPlay = () => {
+      if (st) st.innerText = 'جَارِي التَّشْغِيلِ…';
+      const p = vid.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          if (st) st.innerText = 'مِيرَا الأَمُورَا · الثَّالِثَةُ أَسَاسِي';
+        }).catch(() => {
+          if (st) st.innerText = 'اضْغَطِي ▶ أَوْ تَخَطِّي';
+          const skip = document.getElementById('app-intro-skip');
+          if (skip) {
+            skip.innerText = '▶ اِبْدَإِ التَّطْبِيقَ';
+            skip.onclick = function() {
+              vid.muted = true;
+              vid.play().catch(() => {});
+              setTimeout(safeClose, 100);
+            };
+          }
+        });
+      }
+    };
+
+    const tryNextSource = () => {
+      if (tried >= candidates.length) {
+        showIntroFallback('الفِيدْيُو غَيْرُ مُتَوفِّرٍ — تَحَقَّقِي مِنْ رَفْعِ intro-meera.mp4');
+        return;
+      }
+      const src = candidates[tried++];
+      if (st) st.innerText = 'تَحْمِيلُ المُقَدِّمَةِ…';
+      vid.onerror = function() { tryNextSource(); };
+      vid.onloadeddata = function() { tryPlay(); };
+      vid.oncanplay = function() { tryPlay(); };
+      vid.src = src;
+      vid.load();
+    };
+
+    tryNextSource();
+
+    // أمان: لا تبقى الشاشة سوداء أكثر من 10 ثوانٍ
+    setTimeout(() => {
+      if (closed) return;
+      if (vid.readyState < 2 || vid.paused) {
+        showIntroFallback('تَخَطِّي للْبَدْءِ');
+      }
+    }, 5000);
+    setTimeout(safeClose, 15000);
+  }
+  window.playAppIntro = playAppIntro;
+
   // تحميل البيانات عند بدء الصفحة (بعد تحميل قائمة التلاميذ)
   window.addEventListener('DOMContentLoaded', () => {
+    // مقدمة الفيديو
+    try { playAppIntro(); } catch (e) {}
     // لا نحمّل الملف القديم هنا حتى لا نكتب فوق بيانات التلاميذ
     if (typeof loadStudentsList === 'function') {
       loadStudentsList();
@@ -1268,18 +1977,10 @@
       if (!saved) { try { saved = sessionStorage.getItem('tunisia_student_profile_mira'); } catch (e) {} }
       if (saved) {
         studentProfile = JSON.parse(saved);
-        // استرجاع الصورة المنفصلة
-        if (studentProfile.avatar === '__LOCAL_AVATAR__' || !studentProfile.avatar) {
-          const sid = (typeof activeStudentId !== 'undefined' && activeStudentId) ? activeStudentId : 'mira-default';
-          const av = loadAvatarForStudent(sid) || loadAvatarForStudent('default') || loadAvatarForStudent('mira-default');
-          if (av) {
-            studentProfile.avatar = av;
-            studentProfile.isEmoji = false;
-          } else if (studentProfile.avatar === '__LOCAL_AVATAR__') {
-            studentProfile.avatar = '🌸';
-            studentProfile.isEmoji = true;
-          }
-        }
+        const sid = (typeof activeStudentId !== 'undefined' && activeStudentId) ? activeStudentId : 'mira-default';
+        const resolved = resolveAvatar(studentProfile.avatar, studentProfile.isEmoji, sid);
+        studentProfile.avatar = resolved.avatar;
+        studentProfile.isEmoji = resolved.isEmoji;
       } else {
         studentProfile = { ...DEFAULT_STUDENT_PROFILE };
       }
@@ -1421,20 +2122,28 @@
     if (cPhone) cPhone.innerText = studentProfile.phone;
     if (cPhoneBtn) cPhoneBtn.href = `tel:216${studentProfile.phone.replace(/\s+/g, '')}`;
 
-    // الصورة في البطاقة
+    // الصورة في البطاقة — دائماً صورة صالحة
     const imgEl = document.getElementById('student-avatar-img');
     const emojiEl = document.getElementById('student-avatar-emoji');
-    if (studentProfile.isEmoji) {
+    const resolved = resolveAvatar(studentProfile.avatar, studentProfile.isEmoji, typeof activeStudentId !== 'undefined' ? activeStudentId : null);
+    studentProfile.avatar = resolved.avatar;
+    studentProfile.isEmoji = resolved.isEmoji;
+    if (resolved.isEmoji) {
       if (imgEl) imgEl.classList.add('hidden');
       if (emojiEl) {
-        emojiEl.innerText = studentProfile.avatar;
+        emojiEl.innerText = resolved.avatar;
         emojiEl.classList.remove('hidden');
       }
+      if (hAvatar) hAvatar.innerHTML = `<span class="text-3xl">${resolved.avatar}</span>`;
     } else {
       if (emojiEl) emojiEl.classList.add('hidden');
       if (imgEl) {
-        imgEl.src = studentProfile.avatar;
+        imgEl.onerror = function() { this.src = DEFAULT_AVATAR_URL; };
+        imgEl.src = resolved.avatar || DEFAULT_AVATAR_URL;
         imgEl.classList.remove('hidden');
+      }
+      if (hAvatar) {
+        hAvatar.innerHTML = `<img src="${resolved.avatar || DEFAULT_AVATAR_URL}" alt="صورة البطلة" class="w-full h-full object-cover rounded-xl" onerror="this.src='${DEFAULT_AVATAR_URL}'"/>`;
       }
     }
   }
@@ -1465,6 +2174,19 @@
       try {
         if (typeof renderT1MathLessons === 'function') renderT1MathLessons();
         if (typeof nextMathExercise === 'function') nextMathExercise();
+        if (typeof initAllCurriculumExercises === 'function') initAllCurriculumExercises();
+        else {
+          if (typeof initEx5Table === 'function') initEx5Table();
+          if (typeof initSit1Smart === 'function') initSit1Smart();
+          if (typeof initEx6Compare === 'function') initEx6Compare();
+          if (typeof initSit2Smart === 'function') initSit2Smart();
+          if (typeof initSit3Smart === 'function') initSit3Smart();
+        }
+      } catch (e) {}
+    }
+    if (tabId === 'science') {
+      try {
+        if (typeof initScienceLesson === 'function') initScienceLesson();
       } catch (e) {}
     }
   }
@@ -1473,15 +2195,17 @@
   function openEditModal() {
     try { isAddingNewStudent = false; } catch (e) {}
     tempAvatarSrc = studentProfile.avatar || '';
-    document.getElementById('modal-input-name').value = studentProfile.name;
-    document.getElementById('modal-input-school').value = studentProfile.school;
-    document.getElementById('modal-input-grade').value = studentProfile.grade;
-    document.getElementById('modal-input-id').value = studentProfile.id;
-    document.getElementById('modal-input-birthdate').value = studentProfile.birthdate;
-    document.getElementById('modal-input-blood').value = studentProfile.blood;
-    document.getElementById('modal-input-phone').value = studentProfile.phone;
-    document.getElementById('modal-input-guardian').value = studentProfile.guardian;
-    document.getElementById('modal-input-allergy').value = studentProfile.allergy;
+    const title = document.getElementById('profile-modal-title');
+    if (title) title.innerText = '✏️ تَعْدِيلُ بَيَانَاتِ: ' + (studentProfile.name || 'التِّلْمِيذ');
+    document.getElementById('modal-input-name').value = studentProfile.name || '';
+    document.getElementById('modal-input-school').value = studentProfile.school || '';
+    document.getElementById('modal-input-grade').value = studentProfile.grade || '';
+    document.getElementById('modal-input-id').value = studentProfile.id || '';
+    document.getElementById('modal-input-birthdate').value = studentProfile.birthdate || '';
+    document.getElementById('modal-input-blood').value = studentProfile.blood || '';
+    document.getElementById('modal-input-phone').value = studentProfile.phone || '';
+    document.getElementById('modal-input-guardian').value = studentProfile.guardian || '';
+    document.getElementById('modal-input-allergy').value = studentProfile.allergy || '';
     // الطول والوزن (استخراج الرقم من النص)
     const hNum = parseFloat(String(studentProfile.height || '126').replace(/[^\d.]/g, '')) || 126;
     const wNum = parseFloat(String(studentProfile.weight || '25').replace(/[^\d.]/g, '')) || 25;
@@ -1596,7 +2320,7 @@
     renderProfileUI();
     if (typeof initGradesSystem === 'function') initGradesSystem();
     closeResetModal();
-    alert('تَمَّتْ إِعَادَةُ ضَبْطِ المِلَفِّ وَالنُّجُومِ وَالأَعْدَادِ إِلَى البَيَانَاتِ النَّمُوذَجِيَّةِ لِلتِّلْمِيذَةِ مِيرَا الاَمُورَا بِمَدْرَسَةِ مِلْيَار 🌸');
+    alert('تَمَّتْ إِعَادَةُ ضَبْطِ المِلَفِّ وَالنُّجُومِ وَالأَعْدَادِ إِلَى البَيَانَاتِ النَّمُوذَجِيَّةِ لِلتِّلْمِيذَةِ مِيرَا الأَمُورَا بِمَدْرَسَةِ مِلْيَار 🌸');
   }
 
   // وظائف المسائل والرياضيات
@@ -1713,6 +2437,63 @@
   let mathCurrent = { q: '', answer: 0, hint: '' };
   let mathCorrect = 0, mathWrong = 0;
 
+  // تقدّم جداول الضرب: المرحلة 1 = 1–4 | المرحلة 2 = 5–7 بعد الإتقان
+  const MULT_PROGRESS_KEY = 'mira_mult_progress_v2';
+  const MULT_MASTER_NEEDED = 10; // إجابات صحيحة لفتح المرحلة التالية
+  // stage 0: 1–3 فقط | stage 1: 1–4 | stage 2: 5–7
+  let multProgress = { stage: 0, correctInStage: 0, unlocked4: false, unlocked5to7: false };
+  try {
+    const raw = localStorage.getItem(MULT_PROGRESS_KEY);
+    if (raw) multProgress = { ...multProgress, ...JSON.parse(raw) };
+  } catch (e) {}
+
+  function saveMultProgress() {
+    try { localStorage.setItem(MULT_PROGRESS_KEY, JSON.stringify(multProgress)); } catch (e) {}
+  }
+
+  function getMultFactorRange() {
+    if (multProgress.unlocked5to7 || multProgress.stage >= 2) {
+      return { min: 1, max: 7, stage: 2, label: '1 ← 7 (تَرْكِيز 5–7)' };
+    }
+    if (multProgress.unlocked4 || multProgress.stage >= 1) {
+      return { min: 1, max: 4, stage: 1, label: '1 ← 4' };
+    }
+    // البداية: 1 و 2 و 3 فقط
+    return { min: 1, max: 3, stage: 0, label: '1 ← 3 فَقَطْ' };
+  }
+
+  function registerMultCorrect() {
+    if (mathMode !== 'mult') return;
+    multProgress.correctInStage = (multProgress.correctInStage || 0) + 1;
+    if (multProgress.stage === 0 && !multProgress.unlocked4 && multProgress.correctInStage >= MULT_MASTER_NEEDED) {
+      multProgress.unlocked4 = true;
+      multProgress.stage = 1;
+      multProgress.correctInStage = 0;
+      saveMultProgress();
+      if (typeof showSyncToast === 'function') showSyncToast('🌟 تَمَّ فَتْحُ الجَدْوَلِ 4!', true);
+      try { speakVoice('أَحْسَنْتِ! تَمَّ فَتْحُ جَدْوَلِ أَرْبَعَةْ'); } catch (e) {}
+    } else if (multProgress.stage === 1 && !multProgress.unlocked5to7 && multProgress.correctInStage >= MULT_MASTER_NEEDED) {
+      multProgress.unlocked5to7 = true;
+      multProgress.stage = 2;
+      multProgress.correctInStage = 0;
+      saveMultProgress();
+      if (typeof showSyncToast === 'function') showSyncToast('🌟 فُتِحَتْ جَدَاوِلُ 5 وَ6 وَ7!', true);
+      try { speakVoice('أَحْسَنْتِ! تَمَّ فَتْحُ جَدَاوِلِ خَمْسَةْ وَسِتَّةْ وَسَبْعَةْ'); } catch (e) {}
+    } else {
+      saveMultProgress();
+    }
+    updateMultStageBadge();
+  }
+
+  function updateMultStageBadge() {
+    const el = document.getElementById('math-mode-label');
+    if (!el || mathMode !== 'mult') return;
+    const r = getMultFactorRange();
+    let prog = 'المَرْحَلَةُ ' + r.stage;
+    if (r.stage < 2) prog += ` · ${multProgress.correctInStage || 0}/${MULT_MASTER_NEEDED}`;
+    el.innerText = `✖️ جَدَاوِلُ الضَّرْبِ (${r.label}) — ${prog}`;
+  }
+
   // دروس الحساب الجارية — الثلاثي الأول 2026 (س3 أساسي تونس)
   const T1_MATH_LESSONS_2026 = [
     {
@@ -1750,8 +2531,8 @@
     {
       id: 't1-5',
       week: 'الأسبوع 5–6',
-      title: 'جَدَاوِلُ الضَّرْبِ 2 وَ 3 وَ 4 وَ 5',
-      goals: 'الضَّرْبُ كَجَمْعٍ تِكْرَارِيٍّ + حِفْظُ الجَدَاوِلِ',
+      title: 'جَدَاوِلُ الضَّرْبِ 1–4 ثُمَّ 5–7',
+      goals: 'إِتْقَانُ 1–4 أَوَّلًا، ثُمَّ فَتْحُ 5–7',
       mode: 'mult',
       status: 'جَارٍ'
     },
@@ -1866,13 +2647,14 @@
     const labels = {
       numbers: '🔢 الأَعْدَادُ (0 إِلَى 9999) — مُقَارَنَةٌ وَتَفْكِيكٌ',
       ops: '➕ جَمْعٌ وَطَرْحٌ بِالاِحْتِفَاظِ',
-      mult: '✖️ جَدَاوِلُ الضَّرْبِ (2 إِلَى 9)',
+      mult: '✖️ جَدَاوِلُ الضَّرْبِ',
       money: '💰 النُّقُودُ التُّونِسِيَّةُ (مِلِيم)',
       geo: '📏 الهَنْدَسَةُ — مُحِيطُ المُرَبَّعِ وَالمُسْتَطِيلِ',
       mental: '🧠 الحِسَابُ الذِّهْنِيُّ السَّرِيعُ'
     };
     const el = document.getElementById('math-mode-label');
     if (el) el.innerText = labels[mode] || mode;
+    if (mode === 'mult') updateMultStageBadge();
     nextMathExercise();
   }
 
@@ -1884,11 +2666,30 @@
     let q = '', answer = 0, hint = '', choices = [];
 
     if (mathMode === 'mult') {
-      const a = randInt(2, 9), b = randInt(2, 9);
+      const range = getMultFactorRange();
+      let a, b;
+      if (range.stage === 0) {
+        // 1 و 2 و 3 فقط
+        a = randInt(1, 3);
+        b = randInt(1, 3);
+      } else if (range.stage === 1) {
+        a = randInt(1, 4);
+        b = randInt(1, 4);
+      } else {
+        // مرحلة 2: تركيز على 5–7
+        if (Math.random() < 0.6) {
+          a = randInt(5, 7);
+          b = randInt(1, 7);
+        } else {
+          a = randInt(1, 7);
+          b = randInt(1, 7);
+        }
+      }
       answer = a * b;
       q = `${a} × ${b} = ؟`;
       hint = `${a} × ${b} = ${a} مَرَّات ${b}`;
-      choices = shuffleUnique([answer, answer + randInt(1, 5), Math.max(0, answer - randInt(1, 5)), a + b]);
+      choices = shuffleUnique([answer, answer + randInt(1, 3), Math.max(0, answer - randInt(1, 3)), a + b]);
+      updateMultStageBadge();
     } else if (mathMode === 'ops') {
       if (Math.random() < 0.5) {
         const a = randInt(100, 999), b = randInt(10, 200);
@@ -1999,6 +2800,7 @@
     fb.classList.remove('hidden');
     if (val === mathCurrent.answer) {
       mathCorrect++;
+      if (typeof registerMultCorrect === 'function') registerMultCorrect();
       fb.className = 'text-xs font-black p-2 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300';
       fb.innerText = `🎉 صَحِيحٌ! الإِجَابَةُ = ${mathCurrent.answer}`;
       addStars(5);
@@ -2022,7 +2824,815 @@
   // تهيئة تمرين أولي عند فتح التبويب
   window._initMathOnTab = function() {
     if (document.getElementById('math-question') && !mathCurrent.q) nextMathExercise();
+    if (typeof initEx5Table === 'function') initEx5Table();
+    if (typeof initSit1Smart === 'function') initSit1Smart();
   };
+
+  /* ========== تمرين 5: جدول المئات والعشرات والآحاد ========== */
+  const EX5_ROWS = [
+    { n: 252, digitH: 2, digitT: 5, digitU: 2, countH: 2, countT: 25, countU: 252 },
+    { n: 742, digitH: 7, digitT: 4, digitU: 2, countH: 7, countT: 74, countU: 742 },
+    { n: 891, digitH: 8, digitT: 9, digitU: 1, countH: 8, countT: 89, countU: 891 },
+    { n: 693, digitH: 6, digitT: 9, digitU: 3, countH: 6, countT: 69, countU: 693 },
+    { n: 987, digitH: 9, digitT: 8, digitU: 7, countH: 9, countT: 98, countU: 987 }
+  ];
+
+  // أسئلة ذكية حول القيمة المكانية
+  const EX5_SMART = [
+    { q: 'مَا هُوَ أَكْبَرُ عَدَدٍ فِي الجَدْوَلِ؟', a: 987, hint: 'قَارِنِي رَقْمَ المِئَاتِ أَوَّلًا' },
+    { q: 'مَا هُوَ أَصْغَرُ عَدَدٍ فِي الجَدْوَلِ؟', a: 252, hint: 'أَصْغَرُ رَقْمِ مِئَاتٍ' },
+    { q: 'كَمْ عَدَدُ العَشَرَاتِ فِي 742؟', a: 74, hint: '742 = 74 عَشَرَةً وَ2' },
+    { q: 'مَا رَقْمُ المِئَاتِ فِي 891؟', a: 8, hint: 'أَوَّلُ رَقْمٍ مِنَ اليَسَارِ' },
+    { q: 'كَمْ يَزِيدُ 987 عَنْ 693؟', a: 294, hint: '987 − 693' },
+    { q: 'مَا مَجْمُوعُ رَقْمَيِ المِئَاتِ فِي 252 وَ742؟', a: 9, hint: '2 + 7' },
+    { q: 'أَيُّ عَدَدٍ رَقْمُ آحَادِهِ 1؟', a: 891, hint: 'انْظُرِي عَمُودَ الآحَادِ' }
+  ];
+  let ex5SmartIdx = 0;
+
+  function initEx5Table() {
+    const body = document.getElementById('ex5-table-body');
+    if (!body) return;
+    body.innerHTML = EX5_ROWS.map((r, i) => `
+      <tr class="bg-white even:bg-sky-50">
+        <td class="p-1 border border-sky-200 text-center font-black text-sky-900">${r.n}</td>
+        <td class="p-0.5 border border-sky-200"><input data-ex5="${i}-digitH" type="number" class="w-full p-1 text-center font-black text-[11px] border-0 bg-transparent" placeholder="?"/></td>
+        <td class="p-0.5 border border-sky-200"><input data-ex5="${i}-digitT" type="number" class="w-full p-1 text-center font-black text-[11px] border-0 bg-transparent" placeholder="?"/></td>
+        <td class="p-0.5 border border-sky-200"><input data-ex5="${i}-digitU" type="number" class="w-full p-1 text-center font-black text-[11px] border-0 bg-transparent" placeholder="?"/></td>
+        <td class="p-0.5 border border-sky-200"><input data-ex5="${i}-countH" type="number" class="w-full p-1 text-center font-black text-[11px] border-0 bg-transparent" placeholder="?"/></td>
+        <td class="p-0.5 border border-sky-200"><input data-ex5="${i}-countT" type="number" class="w-full p-1 text-center font-black text-[11px] border-0 bg-transparent" placeholder="?"/></td>
+        <td class="p-0.5 border border-sky-200"><input data-ex5="${i}-countU" type="number" class="w-full p-1 text-center font-black text-[11px] border-0 bg-transparent" placeholder="?"/></td>
+      </tr>
+    `).join('');
+    showEx5Smart();
+  }
+
+  function checkEx5Table() {
+    let ok = 0, total = 0;
+    const keys = ['digitH', 'digitT', 'digitU', 'countH', 'countT', 'countU'];
+    EX5_ROWS.forEach((r, i) => {
+      keys.forEach(k => {
+        total++;
+        const inp = document.querySelector(`[data-ex5="${i}-${k}"]`);
+        if (!inp) return;
+        const val = parseInt(inp.value, 10);
+        if (val === r[k]) {
+          ok++;
+          inp.style.background = '#d1fae5';
+        } else {
+          inp.style.background = '#fee2e2';
+        }
+      });
+    });
+    const fb = document.getElementById('ex5-feedback');
+    if (fb) {
+      fb.classList.remove('hidden');
+      if (ok === total) {
+        fb.className = 'text-xs font-black p-2 rounded-xl bg-emerald-100 text-emerald-900';
+        fb.innerText = `🎉 مُمْتَازٌ! الْجَدْوَلُ كَامِلٌ صَحِيحٌ (${ok}/${total})`;
+        if (typeof addStars === 'function') addStars(15);
+        if (typeof confetti === 'function') confetti({ particleCount: 50, spread: 55 });
+        speakVoice('مُمْتَازٌ! الْجَدْوَلُ صَحِيحٌ');
+      } else {
+        fb.className = 'text-xs font-black p-2 rounded-xl bg-amber-100 text-amber-900';
+        fb.innerText = `صَحِيحٌ: ${ok} مِنْ ${total}. صَحِّحِي الْخَانَاتِ الْحَمْرَاءَ.`;
+        speakVoice('حَاوِلِي تَصْحِيحَ الْخَانَاتِ الْخَطَأِ');
+      }
+    }
+  }
+
+  function showEx5Smart() {
+    const q = EX5_SMART[ex5SmartIdx % EX5_SMART.length];
+    const el = document.getElementById('ex5-smart-q');
+    if (el) el.innerText = q.q;
+    const inp = document.getElementById('ex5-smart-input');
+    if (inp) inp.value = '';
+    const fb = document.getElementById('ex5-smart-fb');
+    if (fb) fb.classList.add('hidden');
+  }
+
+  function checkEx5Smart() {
+    const q = EX5_SMART[ex5SmartIdx % EX5_SMART.length];
+    const inp = document.getElementById('ex5-smart-input');
+    const fb = document.getElementById('ex5-smart-fb');
+    if (!inp || !fb) return;
+    const val = parseInt(inp.value, 10);
+    fb.classList.remove('hidden');
+    if (val === q.a) {
+      fb.className = 'text-[11px] font-black p-2 rounded-xl bg-emerald-100 text-emerald-900';
+      fb.innerText = '🌟 صَحِيحٌ! ' + q.a;
+      if (typeof addStars === 'function') addStars(5);
+      speakVoice('صَحِيحٌ');
+      setTimeout(() => { ex5SmartIdx++; showEx5Smart(); }, 1000);
+    } else {
+      fb.className = 'text-[11px] font-black p-2 rounded-xl bg-amber-100 text-amber-900';
+      fb.innerText = 'تَلْمِيحٌ: ' + q.hint;
+      speakVoice('حَاوِلِي مَرَّةً أُخْرَى');
+    }
+  }
+  window.checkEx5Table = checkEx5Table;
+  window.checkEx5Smart = checkEx5Smart;
+
+  /* ========== وضعية 1: أشجار الفلاح ========== */
+  // تفاح 180، برتقال = 180+45 = 225، زيتون = 180+225 = 405، الجملي = 180+225+405 = 810
+  const SIT1_ANS = { 1: 225, 2: 405, 3: 810 };
+  const SIT1_HINTS = {
+    1: 'البُرْتُقَالُ = التُّفَّاحُ + 45 ← 180 + 45',
+    2: 'الزَّيْتُونُ = التُّفَّاحُ + البُرْتُقَالُ ← 180 + 225',
+    3: 'الجُمْلِيُّ = التُّفَّاحُ + البُرْتُقَالُ + الزَّيْتُونُ'
+  };
+  const SIT1_SMART = [
+    { q: 'كَمْ يَزِيدُ عَدَدُ الزَّيْتُونِ عَنِ التُّفَّاحِ؟', a: 225, hint: '405 − 180' },
+    { q: 'مَا مَجْمُوعُ التُّفَّاحِ وَالبُرْتُقَالِ فَقَطْ؟', a: 405, hint: '180 + 225 — وَهُوَ نَفْسُ عَدَدِ الزَّيْتُونِ!' },
+    { q: 'إِذَا زَادَ التُّفَّاحُ 20 شَجَرَةً، مَا عَدَدُهُ الجَدِيدُ؟', a: 200, hint: '180 + 20' },
+    { q: 'كَمْ شَجَرَةً تُفَّاحًا تَنْقُصُ لِتُصْبِحَ 150؟', a: 30, hint: '180 − 150' },
+    { q: 'هَلِ الجُمْلِيُّ أَكْبَرُ مِنْ 800؟ (1 = نَعَمْ، 0 = لَا)', a: 1, hint: '810 > 800' },
+    { q: 'مَا نِصْفُ عَدَدِ أَشْجَارِ البُرْتُقَالِ تَقْرِيبًا؟ (225 ÷ 2)', a: 112, hint: '225 ÷ 2 = 112.5 ← 112 أَوْ 113' }
+  ];
+  // قبول 112 أو 113 لنصف 225
+  let sit1SmartIdx = 0;
+
+  function checkSit1(num) {
+    const inp = document.getElementById('sit1-q' + num);
+    const fb = document.getElementById('sit1-fb' + num);
+    if (!inp || !fb) return;
+    const val = parseInt(inp.value, 10);
+    const correct = SIT1_ANS[num];
+    fb.classList.remove('hidden');
+    if (val === correct) {
+      fb.className = 'text-[10px] font-black p-1.5 rounded-lg bg-emerald-100 text-emerald-900';
+      fb.innerText = '🎉 صَحِيحٌ! الإِجَابَةُ = ' + correct;
+      if (typeof addStars === 'function') addStars(8);
+      speakVoice('صَحِيحٌ');
+      if (typeof confetti === 'function') confetti({ particleCount: 30, spread: 45 });
+    } else {
+      fb.className = 'text-[10px] font-black p-1.5 rounded-lg bg-amber-100 text-amber-900';
+      fb.innerText = 'تَلْمِيحٌ: ' + SIT1_HINTS[num];
+      speakVoice('حَاوِلِي مَرَّةً أُخْرَى');
+    }
+  }
+
+  function initSit1Smart() {
+    sit1SmartIdx = 0;
+    showSit1Smart();
+  }
+
+  function showSit1Smart() {
+    const q = SIT1_SMART[sit1SmartIdx % SIT1_SMART.length];
+    const el = document.getElementById('sit1-smart-q');
+    if (el) el.innerText = q.q;
+    const inp = document.getElementById('sit1-smart-input');
+    if (inp) inp.value = '';
+    const fb = document.getElementById('sit1-smart-fb');
+    if (fb) fb.classList.add('hidden');
+  }
+
+  function nextSit1Smart() {
+    sit1SmartIdx++;
+    showSit1Smart();
+  }
+
+  function checkSit1Smart() {
+    const q = SIT1_SMART[sit1SmartIdx % SIT1_SMART.length];
+    const inp = document.getElementById('sit1-smart-input');
+    const fb = document.getElementById('sit1-smart-fb');
+    if (!inp || !fb) return;
+    const val = parseInt(inp.value, 10);
+    fb.classList.remove('hidden');
+    // تسامح لنصف 225
+    const ok = (val === q.a) || (q.a === 112 && (val === 112 || val === 113));
+    if (ok) {
+      fb.className = 'text-[11px] font-black p-2 rounded-xl bg-emerald-100 text-emerald-900';
+      fb.innerText = '🌟 صَحِيحٌ!';
+      if (typeof addStars === 'function') addStars(5);
+      speakVoice('أَحْسَنْتِ');
+      setTimeout(() => { sit1SmartIdx++; showSit1Smart(); }, 900);
+    } else {
+      fb.className = 'text-[11px] font-black p-2 rounded-xl bg-amber-100 text-amber-900';
+      fb.innerText = 'تَلْمِيحٌ: ' + q.hint;
+      speakVoice('فَكِّرِي مَرَّةً أُخْرَى');
+    }
+  }
+  window.checkSit1 = checkSit1;
+  window.checkSit1Smart = checkSit1Smart;
+  window.nextSit1Smart = nextSit1Smart;
+
+  /* ========== تمرين 6: مقارنة أعداد ========== */
+  const EX6_PAIRS = [
+    { a: 456, b: 465, op: '<' },
+    { a: 789, b: 798, op: '<' },
+    { a: 320, b: 302, op: '>' },
+    { a: 555, b: 555, op: '=' },
+    { a: 901, b: 910, op: '<' },
+    { a: 674, b: 647, op: '>' }
+  ];
+  const EX6_SMART = [
+    { q: 'مَا أَكْبَرُ عَدَدٍ بَيْنَ: 456 وَ 465 وَ 320؟', a: 465, hint: 'قَارِنِي رَقْمَ العَشَرَاتِ' },
+    { q: 'مَا أَصْغَرُ عَدَدٍ بَيْنَ: 789 وَ 798 وَ 674؟', a: 674, hint: 'أَصْغَرُ مِئَاتٍ' },
+    { q: 'كَمْ يَزِيدُ 910 عَنْ 901؟', a: 9, hint: '910 − 901' },
+    { q: 'مَا العَدَدُ المُسَاوِي لِـ 555؟', a: 555, hint: 'نَفْسُ العَدَدِ' },
+    { q: 'رَتِّبِي تَصَاعُدِيًّا: مَا أَوَّلُ عَدَدٍ مِنْ 320 وَ 302 وَ 456؟', a: 302, hint: 'الأَصْغَرُ أَوَّلًا' }
+  ];
+  let ex6SmartIdx = 0;
+
+  function initEx6Compare() {
+    const box = document.getElementById('ex6-pairs');
+    if (!box) return;
+    box.innerHTML = EX6_PAIRS.map((p, i) => `
+      <div class="flex items-center justify-center gap-2 bg-violet-50 rounded-xl p-2 border border-violet-100">
+        <span class="font-black text-sm text-violet-900 w-12 text-center">${p.a}</span>
+        <select data-ex6="${i}" class="font-black text-lg px-2 py-1 rounded-lg border-2 border-violet-300 bg-white cursor-pointer">
+          <option value="">؟</option>
+          <option value="<">&lt;</option>
+          <option value=">">&gt;</option>
+          <option value="=">=</option>
+        </select>
+        <span class="font-black text-sm text-violet-900 w-12 text-center">${p.b}</span>
+      </div>
+    `).join('');
+    showEx6Smart();
+  }
+
+  function checkEx6Compare() {
+    let ok = 0;
+    EX6_PAIRS.forEach((p, i) => {
+      const sel = document.querySelector(`[data-ex6="${i}"]`);
+      if (!sel) return;
+      if (sel.value === p.op) {
+        ok++;
+        sel.style.background = '#d1fae5';
+      } else {
+        sel.style.background = '#fee2e2';
+      }
+    });
+    const fb = document.getElementById('ex6-feedback');
+    if (!fb) return;
+    fb.classList.remove('hidden');
+    if (ok === EX6_PAIRS.length) {
+      fb.className = 'text-xs font-black p-2 rounded-xl bg-emerald-100 text-emerald-900';
+      fb.innerText = `🎉 مُمْتَازٌ! كُلُّ المُقَارَنَاتِ صَحِيحَةٌ (${ok}/${EX6_PAIRS.length})`;
+      if (typeof addStars === 'function') addStars(12);
+      if (typeof confetti === 'function') confetti({ particleCount: 40, spread: 50 });
+      speakVoice('مُمْتَازٌ');
+    } else {
+      fb.className = 'text-xs font-black p-2 rounded-xl bg-amber-100 text-amber-900';
+      fb.innerText = `صَحِيحٌ: ${ok} مِنْ ${EX6_PAIRS.length}. رَاجِعِي العَلَامَاتِ الْحَمْرَاءَ.`;
+      speakVoice('حَاوِلِي مَرَّةً أُخْرَى');
+    }
+  }
+
+  function showEx6Smart() {
+    const q = EX6_SMART[ex6SmartIdx % EX6_SMART.length];
+    const el = document.getElementById('ex6-smart-q');
+    if (el) el.innerText = q.q;
+    const inp = document.getElementById('ex6-smart-input');
+    if (inp) inp.value = '';
+    const fb = document.getElementById('ex6-smart-fb');
+    if (fb) fb.classList.add('hidden');
+  }
+  function nextEx6Smart() { ex6SmartIdx++; showEx6Smart(); }
+  function checkEx6Smart() {
+    const q = EX6_SMART[ex6SmartIdx % EX6_SMART.length];
+    const inp = document.getElementById('ex6-smart-input');
+    const fb = document.getElementById('ex6-smart-fb');
+    if (!inp || !fb) return;
+    const val = parseInt(inp.value, 10);
+    fb.classList.remove('hidden');
+    if (val === q.a) {
+      fb.className = 'text-[11px] font-black p-2 rounded-xl bg-emerald-100 text-emerald-900';
+      fb.innerText = '🌟 صَحِيحٌ!';
+      if (typeof addStars === 'function') addStars(5);
+      speakVoice('صَحِيحٌ');
+      setTimeout(() => { ex6SmartIdx++; showEx6Smart(); }, 900);
+    } else {
+      fb.className = 'text-[11px] font-black p-2 rounded-xl bg-amber-100 text-amber-900';
+      fb.innerText = 'تَلْمِيحٌ: ' + q.hint;
+      speakVoice('حَاوِلِي مَرَّةً أُخْرَى');
+    }
+  }
+  window.checkEx6Compare = checkEx6Compare;
+  window.checkEx6Smart = checkEx6Smart;
+  window.nextEx6Smart = nextEx6Smart;
+
+  /* ========== وضعية 2: المكتبة ========== */
+  // 2450+1350=3800 ، 5000-3800=1200 ، للوصول لـ 1000 من المرتجع: ليس منطقيًا كسؤال
+  // السؤال 3: كم تنقص لتصبح 1 دينار من ثمن الكراس 1350؟ → 1350-1000=350
+  const SIT2_ANS = { 1: 3800, 2: 1200, 3: 350 };
+  const SIT2_HINTS = {
+    1: '2450 + 1350 = ؟',
+    2: '5000 − 3800 = ؟',
+    3: 'ثَمَنُ الكُرَّاسِ 1350 − 1000 = ؟'
+  };
+  const SIT2_SMART = [
+    { q: 'كَمْ ثَمَنُ القِصَّةِ بِالدِّينَارِ؟ (1000 مِلِيم = 1 دِينَار) — أَدْخِلِي 2 إِنْ كَانَ أَكْثَرَ مِنْ دِينَارَيْنِ', a: 2, hint: '2450 مِلِيم ≈ 2 دِينَارٍ وَ450' },
+    { q: 'مَا الفَرْقُ بَيْنَ ثَمَنِ القِصَّةِ وَالكُرَّاسِ؟', a: 1100, hint: '2450 − 1350' },
+    { q: 'إِذَا دَفَعَتْ 6000 مِلِيم، كَمْ يُرْجَعُ؟', a: 2200, hint: '6000 − 3800' },
+    { q: 'كَمْ مَرَّةً يُكَرَّرُ 1900 لِيُقَارِبَ 3800؟', a: 2, hint: '1900 × 2 = 3800' }
+  ];
+  let sit2SmartIdx = 0;
+
+  function checkSit2(num) {
+    const inp = document.getElementById('sit2-q' + num);
+    const fb = document.getElementById('sit2-fb' + num);
+    if (!inp || !fb) return;
+    const val = parseInt(inp.value, 10);
+    fb.classList.remove('hidden');
+    if (val === SIT2_ANS[num]) {
+      fb.className = 'text-[10px] font-black p-1.5 rounded-lg bg-emerald-100 text-emerald-900';
+      fb.innerText = '🎉 صَحِيحٌ! = ' + SIT2_ANS[num];
+      if (typeof addStars === 'function') addStars(8);
+      speakVoice('صَحِيحٌ');
+      if (typeof confetti === 'function') confetti({ particleCount: 25, spread: 40 });
+    } else {
+      fb.className = 'text-[10px] font-black p-1.5 rounded-lg bg-amber-100 text-amber-900';
+      fb.innerText = 'تَلْمِيحٌ: ' + SIT2_HINTS[num];
+      speakVoice('حَاوِلِي مَرَّةً أُخْرَى');
+    }
+  }
+  function showSit2Smart() {
+    const q = SIT2_SMART[sit2SmartIdx % SIT2_SMART.length];
+    const el = document.getElementById('sit2-smart-q');
+    if (el) el.innerText = q.q;
+    const inp = document.getElementById('sit2-smart-input');
+    if (inp) inp.value = '';
+    const fb = document.getElementById('sit2-smart-fb');
+    if (fb) fb.classList.add('hidden');
+  }
+  function initSit2Smart() { sit2SmartIdx = 0; showSit2Smart(); }
+  function nextSit2Smart() { sit2SmartIdx++; showSit2Smart(); }
+  function checkSit2Smart() {
+    const q = SIT2_SMART[sit2SmartIdx % SIT2_SMART.length];
+    const inp = document.getElementById('sit2-smart-input');
+    const fb = document.getElementById('sit2-smart-fb');
+    if (!inp || !fb) return;
+    const val = parseInt(inp.value, 10);
+    fb.classList.remove('hidden');
+    if (val === q.a) {
+      fb.className = 'text-[11px] font-black p-2 rounded-xl bg-emerald-100 text-emerald-900';
+      fb.innerText = '🌟 صَحِيحٌ!';
+      if (typeof addStars === 'function') addStars(5);
+      speakVoice('أَحْسَنْتِ');
+      setTimeout(() => { sit2SmartIdx++; showSit2Smart(); }, 900);
+    } else {
+      fb.className = 'text-[11px] font-black p-2 rounded-xl bg-amber-100 text-amber-900';
+      fb.innerText = 'تَلْمِيحٌ: ' + q.hint;
+      speakVoice('فَكِّرِي مَرَّةً أُخْرَى');
+    }
+  }
+  window.checkSit2 = checkSit2;
+  window.checkSit2Smart = checkSit2Smart;
+  window.nextSit2Smart = nextSit2Smart;
+
+  /* ========== وضعية 3: الحافلة ========== */
+  // 4×8=32 ، 32+5=37 ، 37-12=25
+  const SIT3_ANS = { 1: 32, 2: 37, 3: 25 };
+  const SIT3_HINTS = {
+    1: '4 صُفُوف × 8 = ؟  أَوْ 8+8+8+8',
+    2: '32 + 5 = ؟',
+    3: '37 − 12 = ؟'
+  };
+  const SIT3_SMART = [
+    { q: 'كَمْ صَفًّا إِضَافِيًّا نَحْتَاجُ لِـ 16 تِلْمِيذًا (8 فِي كُلِّ صَفٍّ)؟', a: 2, hint: '16 ÷ 8' },
+    { q: 'مَا مُضَاعَفُ 8 الأَقْرَبُ لِـ 40؟', a: 40, hint: '8 × 5 = 40' },
+    { q: 'إِذَا كَانَ فِي كُلِّ صَفٍّ 9 بَدَلَ 8، كَمْ فِي 4 صُفُوفٍ؟', a: 36, hint: '4 × 9' },
+    { q: 'كَمْ تِلْمِيذًا يَنْقُصُ لِيُصْبِحَ العَدَدُ 30 بَعْدَ المَحَطَّةِ (37)؟', a: 7, hint: '37 − 30' }
+  ];
+  let sit3SmartIdx = 0;
+
+  function checkSit3(num) {
+    const inp = document.getElementById('sit3-q' + num);
+    const fb = document.getElementById('sit3-fb' + num);
+    if (!inp || !fb) return;
+    const val = parseInt(inp.value, 10);
+    fb.classList.remove('hidden');
+    if (val === SIT3_ANS[num]) {
+      fb.className = 'text-[10px] font-black p-1.5 rounded-lg bg-emerald-100 text-emerald-900';
+      fb.innerText = '🎉 صَحِيحٌ! = ' + SIT3_ANS[num];
+      if (typeof addStars === 'function') addStars(8);
+      speakVoice('صَحِيحٌ');
+      if (typeof confetti === 'function') confetti({ particleCount: 25, spread: 40 });
+    } else {
+      fb.className = 'text-[10px] font-black p-1.5 rounded-lg bg-amber-100 text-amber-900';
+      fb.innerText = 'تَلْمِيحٌ: ' + SIT3_HINTS[num];
+      speakVoice('حَاوِلِي مَرَّةً أُخْرَى');
+    }
+  }
+  function showSit3Smart() {
+    const q = SIT3_SMART[sit3SmartIdx % SIT3_SMART.length];
+    const el = document.getElementById('sit3-smart-q');
+    if (el) el.innerText = q.q;
+    const inp = document.getElementById('sit3-smart-input');
+    if (inp) inp.value = '';
+    const fb = document.getElementById('sit3-smart-fb');
+    if (fb) fb.classList.add('hidden');
+  }
+  function initSit3Smart() { sit3SmartIdx = 0; showSit3Smart(); }
+  function nextSit3Smart() { sit3SmartIdx++; showSit3Smart(); }
+  function checkSit3Smart() {
+    const q = SIT3_SMART[sit3SmartIdx % SIT3_SMART.length];
+    const inp = document.getElementById('sit3-smart-input');
+    const fb = document.getElementById('sit3-smart-fb');
+    if (!inp || !fb) return;
+    const val = parseInt(inp.value, 10);
+    fb.classList.remove('hidden');
+    if (val === q.a) {
+      fb.className = 'text-[11px] font-black p-2 rounded-xl bg-emerald-100 text-emerald-900';
+      fb.innerText = '🌟 صَحِيحٌ!';
+      if (typeof addStars === 'function') addStars(5);
+      speakVoice('أَحْسَنْتِ');
+      setTimeout(() => { sit3SmartIdx++; showSit3Smart(); }, 900);
+    } else {
+      fb.className = 'text-[11px] font-black p-2 rounded-xl bg-amber-100 text-amber-900';
+      fb.innerText = 'تَلْمِيحٌ: ' + q.hint;
+      speakVoice('فَكِّرِي مَرَّةً أُخْرَى');
+    }
+  }
+  window.checkSit3 = checkSit3;
+  window.checkSit3Smart = checkSit3Smart;
+  window.nextSit3Smart = nextSit3Smart;
+
+  /* ========== تمارين مكثّفة 1-2-3 فقط ========== */
+  let ex123Current = { answer: 0, hint: '' };
+  let ex123Ok = 0, ex123Bad = 0;
+
+  const EX123_FIXED = [
+    { q: '1 × 1 = ؟', a: 1 },
+    { q: '1 × 2 = ؟', a: 2 },
+    { q: '1 × 3 = ؟', a: 3 },
+    { q: '2 × 1 = ؟', a: 2 },
+    { q: '2 × 2 = ؟', a: 4 },
+    { q: '2 × 3 = ؟', a: 6 },
+    { q: '3 × 1 = ؟', a: 3 },
+    { q: '3 × 2 = ؟', a: 6 },
+    { q: '3 × 3 = ؟', a: 9 },
+    { q: '1 + 2 = ؟', a: 3 },
+    { q: '2 + 3 = ؟', a: 5 },
+    { q: '3 + 3 = ؟', a: 6 },
+    { q: '3 − 1 = ؟', a: 2 },
+    { q: '3 − 2 = ؟', a: 1 },
+    { q: '2 − 1 = ؟', a: 1 },
+    { q: '1 + 1 + 1 = ؟', a: 3 },
+    { q: '2 + 2 + 2 = ؟', a: 6 },
+    { q: '3 + 3 + 3 = ؟', a: 9 }
+  ];
+
+  const EX123_SMART = [
+    { q: 'كَمْ مَرَّةً نُكَرِّرُ 2 لِنَحْصُلَ عَلَى 6؟', a: 3, hint: '2 + 2 + 2 أَوْ 2 × 3' },
+    { q: 'مَا نَاتِجُ 3 × 3؟', a: 9, hint: '3 + 3 + 3' },
+    { q: 'مَا العَدَدُ الأَكْبَرُ: 2×2 أَمْ 3×1؟ (أَدْخِلِي النَّاتِجَ الأَكْبَرَ)', a: 4, hint: '4 > 3' },
+    { q: 'كَمْ يَنْقُصُ مِنْ 3 لِيَبْقَى 1؟', a: 2, hint: '3 − 1 = 2 ← النَّاقِصُ 2' },
+    { q: 'مَجْمُوعُ 1 وَ 2 وَ 3؟', a: 6, hint: '1+2+3' },
+    { q: 'كَمْ مَرَّةً الثَّلَاثَةُ فِي 9؟', a: 3, hint: '9 ÷ 3 أَوْ 3×3' },
+    { q: 'مَا نَاتِجُ 2 × 2 × 1؟', a: 4, hint: '4 × 1' },
+    { q: 'إِذَا كَانَ مَعِي 3 أَقْلَامٍ وَأَخَذْتُ 2، كَمْ بَقِيَ؟', a: 1, hint: '3 − 2' }
+  ];
+  let ex123SmartIdx = 0;
+
+  function nextEx123() {
+    const types = ['mult', 'add', 'sub', 'rep'];
+    const t = types[Math.floor(Math.random() * types.length)];
+    let q = '', answer = 0, hint = '';
+    const a = 1 + Math.floor(Math.random() * 3);
+    const b = 1 + Math.floor(Math.random() * 3);
+    if (t === 'mult') {
+      answer = a * b;
+      q = `${a} × ${b} = ؟`;
+      hint = `${a} مَرَّات ${b}`;
+    } else if (t === 'add') {
+      answer = a + b;
+      q = `${a} + ${b} = ؟`;
+      hint = 'جَمْعٌ بَسِيطٌ';
+    } else if (t === 'sub') {
+      const x = Math.max(a, b), y = Math.min(a, b);
+      answer = x - y;
+      q = `${x} − ${y} = ؟`;
+      hint = 'طَرْحٌ بَسِيطٌ';
+    } else {
+      // تكرار: a + a + ... 
+      const times = b;
+      answer = a * times;
+      q = Array(times).fill(a).join(' + ') + ' = ؟';
+      hint = `${times} مَرَّات ${a} = ${a} × ${times}`;
+    }
+    ex123Current = { answer, hint };
+    const qEl = document.getElementById('ex123-question');
+    if (qEl) qEl.innerText = q;
+    const inp = document.getElementById('ex123-input');
+    if (inp) inp.value = '';
+    const fb = document.getElementById('ex123-fb');
+    if (fb) fb.classList.add('hidden');
+    const ch = document.getElementById('ex123-choices');
+    if (ch) {
+      const opts = [answer, answer + 1, Math.max(0, answer - 1), answer + 2]
+        .filter((v, i, arr) => arr.indexOf(v) === i)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      ch.innerHTML = opts.map(c =>
+        `<button type="button" class="py-2 bg-white border-2 border-lime-200 hover:bg-lime-100 font-black rounded-xl text-sm cursor-pointer" onclick="document.getElementById('ex123-input').value=${c};checkEx123()">${c}</button>`
+      ).join('');
+    }
+  }
+
+  function checkEx123() {
+    const inp = document.getElementById('ex123-input');
+    const fb = document.getElementById('ex123-fb');
+    if (!inp || !fb) return;
+    const val = parseInt(inp.value, 10);
+    fb.classList.remove('hidden');
+    if (val === ex123Current.answer) {
+      ex123Ok++;
+      fb.className = 'text-xs font-black p-2 rounded-xl bg-emerald-100 text-emerald-900';
+      fb.innerText = '🎉 صَحِيحٌ! = ' + ex123Current.answer;
+      if (typeof addStars === 'function') addStars(3);
+      speakVoice('صَحِيحٌ');
+      setTimeout(nextEx123, 900);
+    } else {
+      ex123Bad++;
+      fb.className = 'text-xs font-black p-2 rounded-xl bg-amber-100 text-amber-900';
+      fb.innerText = 'تَلْمِيحٌ: ' + ex123Current.hint;
+      speakVoice('حَاوِلِي مَرَّةً أُخْرَى');
+    }
+    const okEl = document.getElementById('ex123-ok');
+    const badEl = document.getElementById('ex123-bad');
+    if (okEl) okEl.innerText = ex123Ok;
+    if (badEl) badEl.innerText = ex123Bad;
+  }
+
+  function initEx123Fixed() {
+    const box = document.getElementById('ex123-fixed');
+    if (!box) return;
+    const header = box.querySelector('.text-\\[11px\\]') || null;
+    box.innerHTML = `<div class="text-[11px] font-black text-lime-900">📝 سِلْسِلَةُ تَمَارِينَ (1–2–3)</div>` +
+      EX123_FIXED.map((item, i) => `
+        <div class="flex items-center gap-2 bg-lime-50/80 rounded-lg px-2 py-1 border border-lime-100">
+          <span class="text-[11px] font-bold text-slate-700 flex-1">${item.q}</span>
+          <input data-ex123f="${i}" type="number" class="w-16 p-1 text-center font-black text-xs border border-lime-300 rounded-lg" placeholder="؟"/>
+        </div>
+      `).join('');
+  }
+
+  function checkEx123Fixed() {
+    let ok = 0;
+    EX123_FIXED.forEach((item, i) => {
+      const inp = document.querySelector(`[data-ex123f="${i}"]`);
+      if (!inp) return;
+      const val = parseInt(inp.value, 10);
+      if (val === item.a) {
+        ok++;
+        inp.style.background = '#d1fae5';
+      } else {
+        inp.style.background = '#fee2e2';
+      }
+    });
+    const fb = document.getElementById('ex123-fixed-fb');
+    if (!fb) return;
+    fb.classList.remove('hidden');
+    if (ok === EX123_FIXED.length) {
+      fb.className = 'text-xs font-black p-2 rounded-xl bg-emerald-100 text-emerald-900';
+      fb.innerText = `🎉 مُمْتَازٌ! السِّلْسِلَةُ كَامِلَةٌ (${ok}/${EX123_FIXED.length})`;
+      if (typeof addStars === 'function') addStars(20);
+      if (typeof confetti === 'function') confetti({ particleCount: 60, spread: 55 });
+      speakVoice('مُمْتَازٌ! أَتْقَنْتِ الأَعْدَادَ وَاحِدْ وَاثْنَيْنْ وَثَلَاثَةْ');
+    } else {
+      fb.className = 'text-xs font-black p-2 rounded-xl bg-amber-100 text-amber-900';
+      fb.innerText = `صَحِيحٌ: ${ok} مِنْ ${EX123_FIXED.length}`;
+      speakVoice('أَكْمِلِي التَّصْحِيحَ');
+    }
+  }
+
+  function showEx123Smart() {
+    const q = EX123_SMART[ex123SmartIdx % EX123_SMART.length];
+    const el = document.getElementById('ex123-smart-q');
+    if (el) el.innerText = q.q;
+    const inp = document.getElementById('ex123-smart-input');
+    if (inp) inp.value = '';
+    const fb = document.getElementById('ex123-smart-fb');
+    if (fb) fb.classList.add('hidden');
+  }
+  function nextEx123Smart() { ex123SmartIdx++; showEx123Smart(); }
+  function checkEx123Smart() {
+    const q = EX123_SMART[ex123SmartIdx % EX123_SMART.length];
+    const inp = document.getElementById('ex123-smart-input');
+    const fb = document.getElementById('ex123-smart-fb');
+    if (!inp || !fb) return;
+    const val = parseInt(inp.value, 10);
+    fb.classList.remove('hidden');
+    if (val === q.a) {
+      fb.className = 'text-[11px] font-black p-2 rounded-xl bg-emerald-100 text-emerald-900';
+      fb.innerText = '🌟 صَحِيحٌ!';
+      if (typeof addStars === 'function') addStars(4);
+      speakVoice('أَحْسَنْتِ');
+      setTimeout(() => { ex123SmartIdx++; showEx123Smart(); }, 900);
+    } else {
+      fb.className = 'text-[11px] font-black p-2 rounded-xl bg-amber-100 text-amber-900';
+      fb.innerText = 'تَلْمِيحٌ: ' + q.hint;
+      speakVoice('حَاوِلِي مَرَّةً أُخْرَى');
+    }
+  }
+  window.nextEx123 = nextEx123;
+  window.checkEx123 = checkEx123;
+  window.checkEx123Fixed = checkEx123Fixed;
+  window.checkEx123Smart = checkEx123Smart;
+  window.nextEx123Smart = nextEx123Smart;
+
+  /* ========== جمع/طرح بالاحتفاظ + أقواس + وضعية أحمد ========== */
+  const OPS_CARRY = [
+    { q: '678 + 85 = ؟', a: 763 },
+    { q: '310 − 153 = ؟', a: 157 },
+    { q: '139 − 84 = ؟', a: 55 },
+    { q: '374 − 256 = ؟', a: 118 },
+    { q: '118 + 39 = ؟', a: 157 },
+    { q: '276 + 56 = ؟', a: 332 },
+    { q: '332 − 139 = ؟', a: 193 }
+  ];
+  const OPS_PAREN = [
+    { q: '(48 + 45) − 30 = ؟', a: 63, hint: 'أَوَّلًا دَاخِلَ القَوْسَيْنِ' },
+    { q: '350 − 49 = ؟', a: 301, hint: 'طَرْحٌ بِالاِسْتِعَارَةِ' },
+    { q: '(374 − 56) + 39 = ؟', a: 357, hint: 'أَوَّلًا 374−56 ثُمَّ +39' },
+    { q: '(276 + 56) − 39 = ؟', a: 293, hint: 'أَوَّلًا 276+56 ثُمَّ −39' }
+  ];
+  const AHMED_ANS = { 1: 850, 2: 635, 3: 915, 4: 2, 5: 90 };
+  const AHMED_HINTS = {
+    1: '565 + 285',
+    2: '285 + 350',
+    3: '565 + 350',
+    4: 'فَقَطْ الزَّوْجُ الَّذِي ثَمَنُهُ ≤ 725',
+    5: '725 − 635'
+  };
+  const AHMED_SMART = [
+    { q: 'ثَمَنُ القَلَمِ + البِطَاقَةِ = 850. مَعَ أَحْمَدَ 725. كَمْ يَنْقُصُهُ؟', a: 125, hint: '850 − 725 = 125' },
+    { q: 'مَا أَرْخَصُ غُرْضٍ؟ (أَدْخِلِ الثَّمَنَ بِالمِلِيم)', a: 285, hint: 'البِطَاقَةُ = 285' },
+    { q: 'مَا أَغْلَى غُرْضٍ؟ (أَدْخِلِ الثَّمَنَ بِالمِلِيم)', a: 565, hint: 'القَلَمُ = 565' },
+    { q: 'كَمْ ثَمَنُ الأَشْيَاءِ الثَّلَاثَةِ مَعًا؟', a: 1200, hint: '565 + 285 + 350 = 1200' },
+    { q: 'إِذَا أَعْطَتْهُ أُمُّهُ 100 مِلِيمٍ، هَلْ يَكْفِي لِلْقَلَمِ وَالبِطَاقَةِ؟ اُكْتُبِي 1=نَعَمْ أَوْ 0=لَا', a: 0, hint: '725+100=825 وَهْوَ أَقَلُّ مِنْ 850' }
+  ];
+  let ahmedSmartIdx = 0;
+
+  function initOpsCarry() {
+    const box = document.getElementById('ops-carry-list');
+    if (!box) return;
+    box.innerHTML = OPS_CARRY.map((item, i) => `
+      <div class="flex items-center gap-2 bg-blue-50/80 rounded-lg px-2 py-1.5 border border-blue-100">
+        <span class="text-[11px] font-bold text-slate-700 flex-1 font-mono">${item.q}</span>
+        <input data-ops-c="${i}" type="number" class="w-20 p-1 text-center font-black text-xs border border-blue-300 rounded-lg" placeholder="؟"/>
+      </div>
+    `).join('');
+  }
+  function checkOpsCarry() {
+    let ok = 0;
+    OPS_CARRY.forEach((item, i) => {
+      const inp = document.querySelector(`[data-ops-c="${i}"]`);
+      if (!inp) return;
+      if (parseInt(inp.value, 10) === item.a) { ok++; inp.style.background = '#d1fae5'; }
+      else { inp.style.background = '#fee2e2'; }
+    });
+    const fb = document.getElementById('ops-carry-fb');
+    if (!fb) return;
+    fb.classList.remove('hidden');
+    if (ok === OPS_CARRY.length) {
+      fb.className = 'text-xs font-black p-2 rounded-xl bg-emerald-100 text-emerald-900';
+      fb.innerText = `🎉 مُمْتَازٌ! (${ok}/${OPS_CARRY.length})`;
+      if (typeof addStars === 'function') addStars(12);
+      if (typeof confetti === 'function') confetti({ particleCount: 40, spread: 50 });
+      speakVoice('مُمْتَازٌ');
+    } else {
+      fb.className = 'text-xs font-black p-2 rounded-xl bg-amber-100 text-amber-900';
+      fb.innerText = `صَحِيحٌ: ${ok} مِنْ ${OPS_CARRY.length}`;
+      speakVoice('حَاوِلِي مَرَّةً أُخْرَى');
+    }
+  }
+  function resetOpsCarry() {
+    document.querySelectorAll('[data-ops-c]').forEach(inp => { inp.value = ''; inp.style.background = ''; });
+    document.querySelectorAll('[data-ops-p]').forEach(inp => { inp.value = ''; inp.style.background = ''; });
+    const fb1 = document.getElementById('ops-carry-fb');
+    const fb2 = document.getElementById('ops-paren-fb');
+    if (fb1) fb1.classList.add('hidden');
+    if (fb2) fb2.classList.add('hidden');
+  }
+  window.checkOpsCarry = checkOpsCarry;
+  window.resetOpsCarry = resetOpsCarry;
+
+  function initOpsParen() {
+    const box = document.getElementById('ops-paren-list');
+    if (!box) return;
+    box.innerHTML = OPS_PAREN.map((item, i) => `
+      <div class="flex items-center gap-2 bg-indigo-50/80 rounded-lg px-2 py-1.5 border border-indigo-100">
+        <span class="text-[11px] font-bold text-slate-700 flex-1 font-mono">${item.q}</span>
+        <input data-ops-p="${i}" type="number" class="w-20 p-1 text-center font-black text-xs border border-indigo-300 rounded-lg" placeholder="؟"/>
+      </div>
+    `).join('');
+  }
+  function checkOpsParen() {
+    let ok = 0;
+    OPS_PAREN.forEach((item, i) => {
+      const inp = document.querySelector(`[data-ops-p="${i}"]`);
+      if (!inp) return;
+      if (parseInt(inp.value, 10) === item.a) { ok++; inp.style.background = '#d1fae5'; }
+      else { inp.style.background = '#fee2e2'; }
+    });
+    const fb = document.getElementById('ops-paren-fb');
+    if (!fb) return;
+    fb.classList.remove('hidden');
+    if (ok === OPS_PAREN.length) {
+      fb.className = 'text-xs font-black p-2 rounded-xl bg-emerald-100 text-emerald-900';
+      fb.innerText = `🎉 مُمْتَازٌ! الأَقْوَاسُ أَوَّلًا (${ok}/${OPS_PAREN.length})`;
+      if (typeof addStars === 'function') addStars(10);
+      speakVoice('مُمْتَازٌ');
+    } else {
+      fb.className = 'text-xs font-black p-2 rounded-xl bg-amber-100 text-amber-900';
+      fb.innerText = `صَحِيحٌ: ${ok} مِنْ ${OPS_PAREN.length}`;
+      speakVoice('حَاوِلِي مَرَّةً أُخْرَى');
+    }
+  }
+  window.checkOpsParen = checkOpsParen;
+
+  function checkAhmed(num) {
+    const inp = document.getElementById('ahmed-q' + num);
+    const fb = document.getElementById('ahmed-fb' + num);
+    if (!inp || !fb) return;
+    const val = parseInt(inp.value, 10);
+    fb.classList.remove('hidden');
+    if (val === AHMED_ANS[num]) {
+      fb.className = 'text-[10px] font-black p-1.5 rounded-lg bg-emerald-100 text-emerald-900';
+      fb.innerText = '🎉 صَحِيحٌ! = ' + AHMED_ANS[num];
+      if (typeof addStars === 'function') addStars(6);
+      speakVoice('صَحِيحٌ');
+    } else {
+      fb.className = 'text-[10px] font-black p-1.5 rounded-lg bg-amber-100 text-amber-900';
+      fb.innerText = 'تَلْمِيحٌ: ' + AHMED_HINTS[num];
+      speakVoice('حَاوِلِي مَرَّةً أُخْرَى');
+    }
+  }
+  window.checkAhmed = checkAhmed;
+
+  function showAhmedSmart() {
+    const q = AHMED_SMART[ahmedSmartIdx % AHMED_SMART.length];
+    const el = document.getElementById('ahmed-smart-q');
+    if (el) el.innerText = q.q;
+    const inp = document.getElementById('ahmed-smart-input');
+    if (inp) inp.value = '';
+    const fb = document.getElementById('ahmed-smart-fb');
+    if (fb) fb.classList.add('hidden');
+  }
+  function nextAhmedSmart() { ahmedSmartIdx++; showAhmedSmart(); }
+  function checkAhmedSmart() {
+    const q = AHMED_SMART[ahmedSmartIdx % AHMED_SMART.length];
+    const inp = document.getElementById('ahmed-smart-input');
+    const fb = document.getElementById('ahmed-smart-fb');
+    if (!inp || !fb) return;
+    const val = parseInt(inp.value, 10);
+    fb.classList.remove('hidden');
+    if (val === q.a) {
+      fb.className = 'text-[11px] font-black p-2 rounded-xl bg-emerald-100 text-emerald-900';
+      fb.innerText = '🌟 صَحِيحٌ!';
+      if (typeof addStars === 'function') addStars(5);
+      speakVoice('أَحْسَنْتِ');
+      setTimeout(() => { ahmedSmartIdx++; showAhmedSmart(); }, 900);
+    } else {
+      fb.className = 'text-[11px] font-black p-2 rounded-xl bg-amber-100 text-amber-900';
+      fb.innerText = 'تَلْمِيحٌ: ' + q.hint;
+      speakVoice('فَكِّرِي مَرَّةً أُخْرَى');
+    }
+  }
+  window.checkAhmedSmart = checkAhmedSmart;
+  window.nextAhmedSmart = nextAhmedSmart;
+
+  function resetAhmedShop() {
+    for (let i = 1; i <= 5; i++) {
+      const inp = document.getElementById('ahmed-q' + i);
+      const fb = document.getElementById('ahmed-fb' + i);
+      if (inp) inp.value = '';
+      if (fb) fb.classList.add('hidden');
+    }
+    ahmedSmartIdx = 0;
+    showAhmedSmart();
+  }
+  window.resetAhmedShop = resetAhmedShop;
+
+  function initOpsAndAhmed() {
+    initOpsCarry();
+    initOpsParen();
+    showAhmedSmart();
+  }
+  window.initOpsAndAhmed = initOpsAndAhmed;
+
+  // تهيئة عند التحميل
+  function initAllCurriculumExercises() {
+    if (typeof initEx5Table === 'function') initEx5Table();
+    if (typeof initSit1Smart === 'function') initSit1Smart();
+    if (typeof initEx6Compare === 'function') initEx6Compare();
+    if (typeof initSit2Smart === 'function') initSit2Smart();
+    if (typeof initSit3Smart === 'function') initSit3Smart();
+    if (typeof nextEx123 === 'function') nextEx123();
+    if (typeof initEx123Fixed === 'function') initEx123Fixed();
+    if (typeof showEx123Smart === 'function') showEx123Smart();
+    if (typeof initScienceLesson === 'function') initScienceLesson();
+    if (typeof initOpsAndAhmed === 'function') initOpsAndAhmed();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAllCurriculumExercises);
+  } else {
+    setTimeout(initAllCurriculumExercises, 300);
+  }
 
   function checkGrammarAns(type) {
     const fb = document.getElementById('grammar-fb');
@@ -2330,6 +3940,401 @@
       if (cb) cb(voices);
     }, 300);
   }
+
+  function speakEnglish(text, onEnd, opts) {
+    if (!text) { if (typeof onEnd === 'function') onEnd(); return; }
+    const done = () => { if (typeof onEnd === 'function') onEnd(); };
+    const song = opts && opts.song;
+    const synth = window.speechSynthesis || window.webkitSpeechSynthesis;
+    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+      console.warn('TTS unavailable');
+      done();
+      return;
+    }
+    ensureSpeechVoices(function(voices) {
+      try { synth.cancel(); } catch (e) {}
+      try { if (synth.resume) synth.resume(); } catch (e) {}
+      const u = new SpeechSynthesisUtterance(String(text));
+      // أنشودة: أبطأ وأوضح قليلاً
+      u.rate = song ? 0.72 : 0.85;
+      u.pitch = song ? 1.15 : 1.05;
+      u.volume = 1;
+      const list = voices && voices.length ? voices : (synth.getVoices() || []);
+      const enVoice = list.find(v => /en[-_]US/i.test(v.lang))
+        || list.find(v => /en[-_]GB|en[-_]AU|en[-_]IE/i.test(v.lang))
+        || list.find(v => /^en/i.test(v.lang) || /english/i.test(v.name));
+      if (enVoice) {
+        u.voice = enVoice;
+        u.lang = enVoice.lang;
+      } else {
+        u.lang = 'en-US';
+      }
+      let finished = false;
+      const finish = () => { if (finished) return; finished = true; done(); };
+      u.onend = finish;
+      u.onerror = finish;
+      setTimeout(finish, Math.min(25000, String(text).length * (song ? 160 : 120) + 2500));
+      try { synth.speak(u); } catch (e) { finish(); }
+    });
+  }
+  window.speakEnglish = speakEnglish;
+
+  function speakEnglishSong(text, onEnd) {
+    speakEnglish(text, onEnd, { song: true });
+  }
+  window.speakEnglishSong = speakEnglishSong;
+
+  function speakEnglishWords() {
+    const words = ['popcorn', 'candy', 'peanuts', 'crackers', 'potato chips'];
+    let i = 0;
+    const next = () => {
+      if (i >= words.length) return;
+      speakEnglish(words[i], () => { i++; setTimeout(next, 350); });
+    };
+    next();
+  }
+  window.speakEnglishWords = speakEnglishWords;
+
+  function singNoPopcorn() {
+    // سطور الأنشودة مقطعًا مقطعًا (إيقاع أوضح)
+    const lines = [
+      'I have some candy.',
+      'I have some grapes,',
+      'but I don\'t have any popcorn.',
+      'No popcorn, no popcorn,',
+      'I don\'t have any popcorn!',
+      'Do you want some grapes?',
+      'I have some, but I don\'t have any popcorn.',
+      'Do you want some peanuts?',
+      'I have some peanuts, but I don\'t have any popcorn.',
+      'No popcorn, no popcorn, I don\'t have any popcorn.',
+      'I want some popcorn, yes, I do.',
+      'I love popcorn! I do, too!'
+    ];
+    let i = 0;
+    const next = () => {
+      if (i >= lines.length) {
+        if (typeof addStars === 'function') addStars(8);
+        try { speakVoice('أَحْسَنْتِ! غَنَّيْتِ الأُنْشُودَةَ'); } catch (e) {}
+        return;
+      }
+      speakEnglishSong(lines[i], () => { i++; setTimeout(next, 280); });
+    };
+    next();
+  }
+  window.singNoPopcorn = singNoPopcorn;
+
+  /* ========== الإيقاظ العلمي — الحيوانات والحركة ========== */
+  const SCI_ANIMALS = [
+    { name: 'الفِيلُ', emoji: '🐘', cat: 'walk', label: 'تَمْشِي' },
+    { name: 'الكَنْغَرُ', emoji: '🦘', cat: 'jump', label: 'تَقْفِزُ' },
+    { name: 'الثُّعْبَانُ', emoji: '🐍', cat: 'crawl', label: 'تَزْحَفُ' },
+    { name: 'الغَزَالُ', emoji: '🦌', cat: 'run', label: 'تَعْدُو' },
+    { name: 'البَقَرَةُ', emoji: '🐄', cat: 'walk', label: 'تَمْشِي' },
+    { name: 'الحِصَانُ', emoji: '🐴', cat: 'run', label: 'تَعْدُو' },
+    { name: 'الحَلَزُونُ', emoji: '🐌', cat: 'crawl', label: 'تَزْحَفُ' },
+    { name: 'البَطَّةُ', emoji: '🦆', cat: 'walk', label: 'تَمْشِي' },
+    { name: 'الضِّفْدَعَةُ', emoji: '🐸', cat: 'jump', label: 'تَقْفِزُ' },
+    { name: 'الأَرْنَبُ', emoji: '🐰', cat: 'jump', label: 'تَقْفِزُ' }
+  ];
+  const SCI_CATS = [
+    { id: 'run', label: 'تَعْدُو' },
+    { id: 'jump', label: 'تَقْفِزُ' },
+    { id: 'crawl', label: 'تَزْحَفُ' },
+    { id: 'walk', label: 'تَمْشِي' }
+  ];
+  const SCI_SWIM_CORRECT = { fish: 'fins', frog: 'web', octopus: 'arms' };
+  let sciSwimPicks = {};
+  let sciLimbPicks = {};
+
+  const SCI_RIDDLES = [
+    { q: 'أَعْدُو بِسُرْعَةٍ وَلِي قُرُونٌ. مَنْ أَنَا؟', a: 'الغَزَالُ', opts: ['الغَزَالُ', 'الحَلَزُونُ', 'البَقَرَةُ', 'الضِّفْدَعَةُ'] },
+    { q: 'أَقْفِزُ بَعِيدًا وَأَحْمِلُ صِغَارِي فِي كِيسٍ. مَنْ أَنَا؟', a: 'الكَنْغَرُ', opts: ['الأَرْنَبُ', 'الكَنْغَرُ', 'الفِيلُ', 'الحِصَانُ'] },
+    { q: 'أَزْحَفُ بِبُطْءٍ وَأَحْمِلُ بَيْتِي عَلَى ظَهْرِي. مَنْ أَنَا؟', a: 'الحَلَزُونُ', opts: ['الثُّعْبَانُ', 'الحَلَزُونُ', 'البَطَّةُ', 'الغَزَالُ'] },
+    { q: 'أَسْبَحُ بِزَعَانِفِي فِي المَاءِ. مَنْ أَنَا؟', a: 'السَّمَكَةُ', opts: ['البَطَّةُ', 'السَّمَكَةُ', 'الضِّفْدَعَةُ', 'الأَرْنَبُ'] },
+    { q: 'أَصَابِعِي مُرْتَبِطَةٌ بِغِشَاءٍ وَأَقْفِزُ. مَنْ أَنَا؟', a: 'الضِّفْدَعَةُ', opts: ['البَطَّةُ', 'الفِيلُ', 'الضِّفْدَعَةُ', 'الحِصَانُ'] }
+  ];
+  let sciRiddleIdx = 0;
+
+  const SCI_TF = [
+    { q: 'الحِصَانُ مِنَ الحَيَوَانَاتِ الَّتِي تَعْدُو.', a: true },
+    { q: 'الحَلَزُونُ يَقْفِزُ بَعِيدًا.', a: false },
+    { q: 'السَّمَكَةُ تَسْبَحُ بِالزَّعَانِفِ.', a: true },
+    { q: 'الفِيلُ مِنَ الحَيَوَانَاتِ الَّتِي تَزْحَفُ.', a: false },
+    { q: 'الضِّفْدَعَةُ وَالبَطَّةُ تَسْبَحَانِ جَيِّدًا لِارْتِبَاطِ أَصَابِعِهِمَا بِغِشَاءٍ.', a: true },
+    { q: 'القَوَائِمُ الطَّوِيلَةُ القَوِيَّةُ تُسَاعِدُ عَلَى التَّسَلُّقِ فَقَطْ.', a: false }
+  ];
+  let sciTfIdx = 0;
+
+  const SCI_MATCH = [
+    { animal: '🐴 الحِصَانُ', correct: 'run' },
+    { animal: '🐌 الحَلَزُونُ', correct: 'crawl' },
+    { animal: '🦘 الكَنْغَرُ', correct: 'jump' },
+    { animal: '🐄 البَقَرَةُ', correct: 'walk' }
+  ];
+
+  function initSciClassify() {
+    const box = document.getElementById('sci-animal-list');
+    if (!box) return;
+    box.innerHTML = SCI_ANIMALS.map((a, i) => `
+      <div class="flex items-center gap-2 bg-teal-50/80 rounded-xl px-2 py-1.5 border border-teal-100">
+        <span class="text-lg">${a.emoji}</span>
+        <span class="text-[11px] font-black text-slate-800 flex-1">${a.name}</span>
+        <select data-sci-a="${i}" class="text-[10px] font-black border-2 border-teal-200 rounded-lg px-1.5 py-1 bg-white cursor-pointer">
+          <option value="">؟</option>
+          ${SCI_CATS.map(c => `<option value="${c.id}">${c.label}</option>`).join('')}
+        </select>
+      </div>
+    `).join('');
+  }
+
+  function checkSciClassify() {
+    let ok = 0;
+    SCI_ANIMALS.forEach((a, i) => {
+      const sel = document.querySelector(`[data-sci-a="${i}"]`);
+      if (!sel) return;
+      if (sel.value === a.cat) {
+        ok++;
+        sel.style.background = '#d1fae5';
+      } else {
+        sel.style.background = '#fee2e2';
+      }
+    });
+    const fb = document.getElementById('sci-classify-fb');
+    if (!fb) return;
+    fb.classList.remove('hidden');
+    if (ok === SCI_ANIMALS.length) {
+      fb.className = 'text-xs font-black p-2 rounded-xl bg-emerald-100 text-emerald-900';
+      fb.innerText = `🎉 مُمْتَازٌ! كُلُّ التَّصْنِيفِ صَحِيحٌ (${ok}/${SCI_ANIMALS.length})`;
+      if (typeof addStars === 'function') addStars(15);
+      if (typeof confetti === 'function') confetti({ particleCount: 50, spread: 55 });
+      speakVoice('مُمْتَازٌ! تَصْنِيفٌ صَحِيحٌ');
+    } else {
+      fb.className = 'text-xs font-black p-2 rounded-xl bg-amber-100 text-amber-900';
+      fb.innerText = `صَحِيحٌ: ${ok} مِنْ ${SCI_ANIMALS.length}. صَحِّحِي الْحَمْرَاءَ.`;
+      speakVoice('حَاوِلِي مَرَّةً أُخْرَى');
+    }
+  }
+  window.checkSciClassify = checkSciClassify;
+
+  function pickSciSwim(btn, animal, ans) {
+    sciSwimPicks[animal] = ans;
+    document.querySelectorAll(`.sci-swim-btn`).forEach(b => {
+      if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + animal + "'")) {
+        b.classList.remove('ring-2', 'ring-cyan-500', 'bg-cyan-200');
+      }
+    });
+    btn.classList.add('ring-2', 'ring-cyan-500', 'bg-cyan-200');
+    // تحقق فوري عند اكتمال الثلاثة
+    if (Object.keys(sciSwimPicks).length >= 3) {
+      let ok = 0;
+      Object.keys(SCI_SWIM_CORRECT).forEach(k => {
+        if (sciSwimPicks[k] === SCI_SWIM_CORRECT[k]) ok++;
+      });
+      const fb = document.getElementById('sci-swim-fb');
+      if (fb) {
+        fb.classList.remove('hidden');
+        if (ok === 3) {
+          fb.className = 'text-xs font-black p-2 rounded-xl bg-emerald-100 text-emerald-900';
+          fb.innerText = '🎉 صَحِيحٌ! السَّمَكَةُ بِالزَّعَانِفِ، الضِّفْدَعَةُ بِالغِشَاءِ، الأُخْطُبُوطُ بِأَذْرُعِهِ';
+          if (typeof addStars === 'function') addStars(10);
+          speakVoice('صَحِيحٌ');
+        } else {
+          fb.className = 'text-xs font-black p-2 rounded-xl bg-amber-100 text-amber-900';
+          fb.innerText = `صَحِيحٌ: ${ok} مِنْ 3 — رَاجِعِي اخْتِيَارَاتِكِ`;
+        }
+      }
+    }
+  }
+  window.pickSciSwim = pickSciSwim;
+
+  function pickSciWhy(btn, correct) {
+    document.querySelectorAll('.sci-why-btn').forEach(b => {
+      b.classList.remove('ring-2', 'ring-sky-500', 'bg-emerald-100', 'bg-rose-100');
+    });
+    const fb = document.getElementById('sci-why-fb');
+    if (correct) {
+      btn.classList.add('ring-2', 'ring-emerald-500', 'bg-emerald-100');
+      if (fb) {
+        fb.classList.remove('hidden');
+        fb.className = 'text-xs font-black p-2 rounded-xl bg-emerald-100 text-emerald-900';
+        fb.innerText = '🎉 صَحِيحٌ! لِارْتِبَاطِ أَصَابِعِهِمَا بِغِشَاءٍ';
+      }
+      if (typeof addStars === 'function') addStars(8);
+      speakVoice('صَحِيحٌ');
+    } else {
+      btn.classList.add('ring-2', 'ring-rose-400', 'bg-rose-100');
+      if (fb) {
+        fb.classList.remove('hidden');
+        fb.className = 'text-xs font-black p-2 rounded-xl bg-amber-100 text-amber-900';
+        fb.innerText = 'لَيْسَتْ هَذِهِ. فَكِّرِي فِي الأَصَابِعِ وَالغِشَاءِ…';
+      }
+      speakVoice('حَاوِلِي مَرَّةً أُخْرَى');
+    }
+  }
+  window.pickSciWhy = pickSciWhy;
+
+  function pickSciLimb(btn, kind, correct) {
+    sciLimbPicks[kind] = correct;
+    const parent = btn.closest('.border');
+    if (parent) {
+      parent.querySelectorAll('.sci-limb-btn').forEach(b => b.classList.remove('ring-2', 'ring-emerald-500', 'bg-emerald-200', 'bg-rose-100'));
+    }
+    btn.classList.add('ring-2', correct ? 'ring-emerald-500' : 'ring-rose-400', correct ? 'bg-emerald-200' : 'bg-rose-100');
+    if (Object.keys(sciLimbPicks).length >= 2) {
+      const ok = (sciLimbPicks.run === true) && (sciLimbPicks.climb === true);
+      const fb = document.getElementById('sci-limbs-fb');
+      if (fb) {
+        fb.classList.remove('hidden');
+        if (ok) {
+          fb.className = 'text-xs font-black p-2 rounded-xl bg-emerald-100 text-emerald-900';
+          fb.innerText = '🎉 صَحِيحٌ! الطَّوِيلَةُ لِلْعَدْوِ · المَخَالِبُ لِلتَّسَلُّقِ';
+          if (typeof addStars === 'function') addStars(8);
+          speakVoice('مُمْتَازٌ');
+        } else {
+          fb.className = 'text-xs font-black p-2 rounded-xl bg-amber-100 text-amber-900';
+          fb.innerText = 'رَاجِعِي: الطَّوِيلَةُ القَوِيَّةُ ← عَدْوٌ | المَخَالِبُ ← تَسَلُّقٌ';
+        }
+      }
+    }
+  }
+  window.pickSciLimb = pickSciLimb;
+
+  function showSciRiddle() {
+    const r = SCI_RIDDLES[sciRiddleIdx % SCI_RIDDLES.length];
+    const q = document.getElementById('sci-riddle-q');
+    if (q) q.innerText = r.q;
+    const box = document.getElementById('sci-riddle-choices');
+    if (box) {
+      box.innerHTML = r.opts.map(o =>
+        `<button type="button" class="py-2 bg-white border border-violet-200 rounded-lg text-[11px] font-bold cursor-pointer hover:bg-violet-100" onclick="checkSciRiddle('${o.replace(/'/g, "\\'")}')">${o}</button>`
+      ).join('');
+    }
+    const fb = document.getElementById('sci-riddle-fb');
+    if (fb) fb.classList.add('hidden');
+  }
+  function checkSciRiddle(ans) {
+    const r = SCI_RIDDLES[sciRiddleIdx % SCI_RIDDLES.length];
+    const fb = document.getElementById('sci-riddle-fb');
+    if (!fb) return;
+    fb.classList.remove('hidden');
+    if (ans === r.a) {
+      fb.className = 'text-[11px] font-black p-1.5 rounded-lg bg-emerald-100 text-emerald-900';
+      fb.innerText = '🌟 صَحِيحٌ! ' + r.a;
+      if (typeof addStars === 'function') addStars(5);
+      speakVoice('صَحِيحٌ');
+      setTimeout(() => { sciRiddleIdx++; showSciRiddle(); }, 1000);
+    } else {
+      fb.className = 'text-[11px] font-black p-1.5 rounded-lg bg-amber-100 text-amber-900';
+      fb.innerText = 'لَيْسَتْ هَذِهِ… حَاوِلِي!';
+      speakVoice('حَاوِلِي مَرَّةً أُخْرَى');
+    }
+  }
+  function nextSciRiddle() { sciRiddleIdx++; showSciRiddle(); }
+  window.checkSciRiddle = checkSciRiddle;
+  window.nextSciRiddle = nextSciRiddle;
+
+  function showSciTF() {
+    const t = SCI_TF[sciTfIdx % SCI_TF.length];
+    const q = document.getElementById('sci-tf-q');
+    if (q) q.innerText = t.q;
+    const fb = document.getElementById('sci-tf-fb');
+    if (fb) fb.classList.add('hidden');
+  }
+  function checkSciTF(userSaysTrue) {
+    const t = SCI_TF[sciTfIdx % SCI_TF.length];
+    const fb = document.getElementById('sci-tf-fb');
+    if (!fb) return;
+    fb.classList.remove('hidden');
+    if (userSaysTrue === t.a) {
+      fb.className = 'text-[11px] font-black p-1.5 rounded-lg bg-emerald-100 text-emerald-900';
+      fb.innerText = '🎉 صَحِيحٌ!';
+      if (typeof addStars === 'function') addStars(4);
+      speakVoice('صَحِيحٌ');
+      setTimeout(() => { sciTfIdx++; showSciTF(); }, 900);
+    } else {
+      fb.className = 'text-[11px] font-black p-1.5 rounded-lg bg-amber-100 text-amber-900';
+      fb.innerText = t.a ? 'الجُمْلَةُ صَحِيحَةٌ!' : 'الجُمْلَةُ خَطَأٌ!';
+      speakVoice('فَكِّرِي مَرَّةً أُخْرَى');
+    }
+  }
+  window.checkSciTF = checkSciTF;
+
+  function initSciMatch() {
+    const box = document.getElementById('sci-match-list');
+    if (!box) return;
+    box.innerHTML = SCI_MATCH.map((m, i) => `
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] font-black w-24">${m.animal}</span>
+        <select data-sci-m="${i}" class="flex-1 text-[10px] font-black border-2 border-rose-200 rounded-lg px-1.5 py-1 bg-white cursor-pointer">
+          <option value="">؟</option>
+          <option value="run">تَعْدُو</option>
+          <option value="jump">تَقْفِزُ</option>
+          <option value="crawl">تَزْحَفُ</option>
+          <option value="walk">تَمْشِي</option>
+        </select>
+      </div>
+    `).join('');
+  }
+  function checkSciMatch() {
+    let ok = 0;
+    SCI_MATCH.forEach((m, i) => {
+      const sel = document.querySelector(`[data-sci-m="${i}"]`);
+      if (!sel) return;
+      if (sel.value === m.correct) {
+        ok++;
+        sel.style.background = '#d1fae5';
+      } else {
+        sel.style.background = '#fee2e2';
+      }
+    });
+    const fb = document.getElementById('sci-match-fb');
+    if (!fb) return;
+    fb.classList.remove('hidden');
+    if (ok === SCI_MATCH.length) {
+      fb.className = 'text-[11px] font-black p-1.5 rounded-lg bg-emerald-100 text-emerald-900';
+      fb.innerText = '🎉 مُمْتَازٌ! الرَّبْطُ كَامِلٌ';
+      if (typeof addStars === 'function') addStars(10);
+      speakVoice('مُمْتَازٌ');
+    } else {
+      fb.className = 'text-[11px] font-black p-1.5 rounded-lg bg-amber-100 text-amber-900';
+      fb.innerText = `صَحِيحٌ: ${ok} مِنْ ${SCI_MATCH.length}`;
+    }
+  }
+  window.checkSciMatch = checkSciMatch;
+
+  function resetScienceLesson() {
+    sciSwimPicks = {};
+    sciLimbPicks = {};
+    sciRiddleIdx = 0;
+    sciTfIdx = 0;
+    document.querySelectorAll('#section-science select').forEach(s => {
+      s.value = '';
+      s.style.background = '';
+    });
+    document.querySelectorAll('.sci-swim-btn, .sci-why-btn, .sci-limb-btn').forEach(b => {
+      b.classList.remove('ring-2', 'ring-cyan-500', 'ring-sky-500', 'ring-emerald-500', 'ring-rose-400', 'bg-cyan-200', 'bg-emerald-100', 'bg-emerald-200', 'bg-rose-100');
+    });
+    ['sci-classify-fb', 'sci-swim-fb', 'sci-why-fb', 'sci-limbs-fb', 'sci-riddle-fb', 'sci-tf-fb', 'sci-match-fb'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    });
+    initSciClassify();
+    initSciMatch();
+    showSciRiddle();
+    showSciTF();
+    if (typeof showSyncToast === 'function') showSyncToast('🔄 تَمَّ تَصْفِيرُ تَمَارِينِ الإِيقَاظِ', true);
+    else try { speakVoice('تَمَّ التَّصْفِيرُ'); } catch (e) {}
+  }
+  window.resetScienceLesson = resetScienceLesson;
+
+  function initScienceLesson() {
+    initSciClassify();
+    initSciMatch();
+    showSciRiddle();
+    showSciTF();
+  }
+  window.initScienceLesson = initScienceLesson;
 
   function speakVoice(text, onEnd) {
     if (!text) { if (typeof onEnd === 'function') onEnd(); return; }
@@ -2712,20 +4717,23 @@ let editingLessonId = null;
 let tempLessonPhoto = '';
 
 function createDefaultStudent() {
+  const av = (typeof DEFAULT_AVATAR_URL !== 'undefined')
+    ? DEFAULT_AVATAR_URL
+    : "https://lh3.googleusercontent.com/aida-public/AB6AXuCrm-u9f7V1NIlfZQUTXgbLdviaXst12XpXgEeS1_kdX-8HdMGNyizlYkTAA7OedpC4ftN0JTdAPR-q7cUlIgqsmTsNXP5l6t7gIOoR8hUX3_bC4tsv5EOdES2to5sl4I8WI6qk7ReETSijRZxOke3xGoWMZ0bWK0fHfRMEzbrdALv-2cK6ADv78Hz5jwwqNrchIBBsWYAJKieFYBDsY8GjEZ2DxupprvOXlfws8B3UavYXFoh9T79r6Q";
   return {
     id: 'mira-default',
-    name: "مِيرَا الاَمُورَا",
+    name: "مِيرَا الأَمُورَا",
     school: "المَدْرَسَةُ الابْتِدَائِيَّةُ مِلْيَار - أَرِيَانَة",
     grade: "السَّنَةُ الثَّالِثَةُ أَسَاسِي - فَوْج (أ)",
     idCode: "TN-2026-AR-8012",
     birthdate: "2017-04-14",
     blood: "A+",
     phone: "98 223 344",
-    guardian: "السَّيِّد الاَمُورَا (وَلِيُّ الأَمْرِ)",
+    guardian: "السَّيِّد الأَمُورَا (وَلِيُّ الأَمْرِ)",
     height: "126 سم",
     weight: "25 كغ",
     allergy: "لَا تُوجَدُ حَسَاسِيَّةٌ دَوَائِيَّةٌ مَعْلُومَةٌ. تُفَضَّلُ اللَّمْجَةُ الصِّحِّيَّةُ الطَّازَجَةُ.",
-    avatar: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=300&q=80",
+    avatar: av,
     isEmoji: false
   };
 }
@@ -2831,13 +4839,16 @@ function saveStudentsList() {
       }
       return copy;
     });
-    // احتفظ بالصور في الذاكرة الحية للقائمة المعروضة
-    studentsList.forEach((s, i) => {
-      if (s.avatar && String(s.avatar).startsWith('data:')) {
-        // أبقِ في الذاكرة؛ التخزين تم أعلاه
-      } else if (slim[i] && slim[i].avatar === '__LOCAL_AVATAR__') {
+    // أعد تعبئة الصور في الذاكرة بعد الحفظ
+    studentsList.forEach((s) => {
+      if (typeof resolveAvatar === 'function') {
+        const r = resolveAvatar(s.avatar, s.isEmoji, s.id);
+        s.avatar = r.avatar;
+        s.isEmoji = r.isEmoji;
+      } else if (s.avatar === '__LOCAL_AVATAR__') {
         const loaded = typeof loadAvatarForStudent === 'function' ? loadAvatarForStudent(s.id) : null;
-        if (loaded) s.avatar = loaded;
+        if (loaded) { s.avatar = loaded; s.isEmoji = false; }
+        else if (typeof DEFAULT_AVATAR_URL !== 'undefined') { s.avatar = DEFAULT_AVATAR_URL; s.isEmoji = false; }
       }
     });
     const payload = JSON.stringify(slim);
@@ -2861,19 +4872,12 @@ function saveStudentsList() {
 }
 
 function applyStudentToProfile(s) {
-  let avatar = s.avatar || "🌸";
-  let isEmoji = !!s.isEmoji;
-  // استرجاع من التخزين المنفصل دائماً إن وُجد
-  const loaded = typeof loadAvatarForStudent === 'function' ? loadAvatarForStudent(s.id) : null;
-  if (loaded && String(loaded).startsWith('data:')) {
-    avatar = loaded;
-    isEmoji = false;
-    s.avatar = loaded;
-    s.isEmoji = false;
-  } else if (avatar === '__LOCAL_AVATAR__') {
-    avatar = '🌸';
-    isEmoji = true;
-  }
+  const resolved = (typeof resolveAvatar === 'function')
+    ? resolveAvatar(s.avatar, s.isEmoji, s.id)
+    : { avatar: s.avatar, isEmoji: !!s.isEmoji };
+  // حدّث القائمة في الذاكرة حتى لا تُحفظ قيمة تالفة لاحقًا
+  s.avatar = resolved.avatar;
+  s.isEmoji = resolved.isEmoji;
   studentProfile = {
     name: s.name,
     school: s.school,
@@ -2886,8 +4890,8 @@ function applyStudentToProfile(s) {
     height: s.height || "120 سم",
     weight: s.weight || "25 كغ",
     allergy: s.allergy || "",
-    avatar: avatar,
-    isEmoji: isEmoji
+    avatar: resolved.avatar,
+    isEmoji: resolved.isEmoji
   };
 }
 
@@ -2978,22 +4982,31 @@ function switchStudent(id) {
 
 function openAddStudentModal() {
   isAddingNewStudent = true;
-  tempAvatarSrc = "🌸";
-  document.getElementById('modal-input-name').value = '';
-  document.getElementById('modal-input-school').value = 'المَدْرَسَةُ الابْتِدَائِيَّةُ مِلْيَار - أَرِيَانَة';
-  document.getElementById('modal-input-grade').value = 'السَّنَةُ الثَّالِثَةُ أَسَاسِي - فَوْج (أ)';
-  document.getElementById('modal-input-id').value = 'TN-2026-AR-' + Math.floor(1000 + Math.random() * 9000);
-  document.getElementById('modal-input-birthdate').value = '2017-01-01';
-  document.getElementById('modal-input-blood').value = 'A+';
-  document.getElementById('modal-input-phone').value = '';
-  document.getElementById('modal-input-guardian').value = '';
-  document.getElementById('modal-input-allergy').value = 'لَا تُوجَدُ حَسَاسِيَّةٌ مَعْلُومَةٌ.';
-  const hInput = document.getElementById('modal-input-height');
-  const wInput = document.getElementById('modal-input-weight');
-  if (hInput) hInput.value = 120;
-  if (wInput) wInput.value = 25;
+  tempAvatarSrc = '';
+  // تصفير كامل — لا تُنسخ بيانات التلميذ الأول
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  setVal('modal-input-name', '');
+  setVal('modal-input-school', '');
+  setVal('modal-input-grade', '');
+  setVal('modal-input-id', '');
+  setVal('modal-input-birthdate', '');
+  setVal('modal-input-blood', '');
+  setVal('modal-input-phone', '');
+  setVal('modal-input-guardian', '');
+  setVal('modal-input-allergy', '');
+  setVal('modal-input-height', '');
+  setVal('modal-input-weight', '');
   const preview = document.getElementById('modal-avatar-preview');
-  if (preview) preview.src = "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=300&q=80";
+  if (preview) {
+    preview.removeAttribute('src');
+    preview.src = '';
+    preview.alt = 'بدون صورة';
+  }
+  const title = document.getElementById('profile-modal-title');
+  if (title) title.innerText = '➕ إِضَافَةُ تِلْمِيذٍ جَدِيدٍ';
+  // إعادة تعيين حقل الملف حتى يمكن اختيار نفس الصورة لاحقاً
+  const fileIn = document.getElementById('modal-avatar-file');
+  if (fileIn) fileIn.value = '';
   document.getElementById('edit-profile-modal').classList.remove('hidden');
 }
 
